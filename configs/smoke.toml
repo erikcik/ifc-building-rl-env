@@ -1,0 +1,19 @@
+# Phase 3 smoke test: a free model on OpenRouter, the bash harness, Docker sandboxes, 3 dev tasks.
+model = "google/gemma-4-31b-it:free"
+
+[client]
+base_url = "https://openrouter.ai/api/v1"
+api_key_var = "OPENROUTER_API_KEY"
+
+[env.taskset]
+id = "swiss-dwellings"
+split = "dev"
+
+[env.agent]
+max_turns = 12
+
+[env.agent.harness]
+id = "bash"
+
+[env.agent.runtime]
+type = "docker"

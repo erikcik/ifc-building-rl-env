@@ -1,0 +1,20 @@
+# Phase 4c (IFC v2) difficulty screen, train+dev buildings (test is held out): OpenRouter models, bash harness, Docker sandboxes.
+# Pick the model with -m and the tasks with --select.include.files.ids <file>.
+model = "anthropic/claude-haiku-5.5"
+
+[client]
+base_url = "https://openrouter.ai/api/v1"
+api_key_var = "OPENROUTER_API_KEY"
+
+[env.taskset]
+id = "ifc-buildings"
+split = "train+dev"
+
+[env.agent]
+max_turns = 12
+
+[env.agent.harness]
+id = "bash"
+
+[env.agent.runtime]
+type = "docker"

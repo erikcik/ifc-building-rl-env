@@ -1,0 +1,226 @@
+[
+ {
+  "family": "F1_area_sum",
+  "site_id": 427,
+  "question": "What is the total floor area, in m^2, of all LIVING_DINING areas in apartment 3ae4432f0b1fc140a69e3e28672390e4?",
+  "answer_type": "number",
+  "key": 37.33,
+  "meta": {
+   "apartment_id": "3ae4432f0b1fc140a69e3e28672390e4",
+   "area_type": "LIVING_DINING",
+   "n_matching": 1
+  }
+ },
+ {
+  "family": "F1_area_sum",
+  "site_id": 11254,
+  "question": "What is the total floor area, in m^2, of all BALCONY areas in apartment dd56e9f319a0cfa733356b82b4089ad7?",
+  "answer_type": "number",
+  "key": 17.72,
+  "meta": {
+   "apartment_id": "dd56e9f319a0cfa733356b82b4089ad7",
+   "area_type": "BALCONY",
+   "n_matching": 1
+  }
+ },
+ {
+  "family": "F1_area_sum",
+  "site_id": 329,
+  "question": "What is the total floor area, in m^2, of all KITCHEN areas in apartment d0d124648eb06d0405b8225bb1e1cacf?",
+  "answer_type": "number",
+  "key": 7.18,
+  "meta": {
+   "apartment_id": "d0d124648eb06d0405b8225bb1e1cacf",
+   "area_type": "KITCHEN",
+   "n_matching": 1
+  }
+ },
+ {
+  "family": "F2_count_apartments",
+  "site_id": 11749,
+  "question": "In building 18339, how many apartments have at least one BALCONY area?",
+  "answer_type": "integer",
+  "key": 6,
+  "meta": {
+   "building_id": 18339,
+   "area_type": "BALCONY",
+   "k": 1,
+   "n_apartments": 7
+  }
+ },
+ {
+  "family": "F2_count_apartments",
+  "site_id": 196,
+  "question": "In building 384, how many apartments have at least two BATHROOM areas?",
+  "answer_type": "integer",
+  "key": 2,
+  "meta": {
+   "building_id": 384,
+   "area_type": "BATHROOM",
+   "k": 2,
+   "n_apartments": 4
+  }
+ },
+ {
+  "family": "F2_count_apartments",
+  "site_id": 1017,
+  "question": "In building 2096, how many apartments have at least two ROOM areas?",
+  "answer_type": "integer",
+  "key": 9,
+  "meta": {
+   "building_id": 2096,
+   "area_type": "ROOM",
+   "k": 2,
+   "n_apartments": 12
+  }
+ },
+ {
+  "family": "F3_rooms_without_window",
+  "site_id": 679,
+  "question": "How many habitable rooms in apartment d638b6b3e401c8890cb66a285b9efa3b have no window?",
+  "answer_type": "integer",
+  "key": 1,
+  "meta": {
+   "apartment_id": "d638b6b3e401c8890cb66a285b9efa3b"
+  }
+ },
+ {
+  "family": "F3_rooms_without_window",
+  "site_id": 3511,
+  "question": "How many habitable rooms in apartment 2b82f205a45e489ccab214f0a7100521 have no window?",
+  "answer_type": "integer",
+  "key": 0,
+  "meta": {
+   "apartment_id": "2b82f205a45e489ccab214f0a7100521"
+  }
+ },
+ {
+  "family": "F3_rooms_without_window",
+  "site_id": 967,
+  "question": "How many habitable rooms in apartment 31289cca65a8d71de1d6e23dcde67608 have no window?",
+  "answer_type": "integer",
+  "key": 2,
+  "meta": {
+   "apartment_id": "31289cca65a8d71de1d6e23dcde67608"
+  }
+ },
+ {
+  "family": "F3_rooms_without_window",
+  "site_id": 2269,
+  "question": "How many habitable rooms in apartment 7702668cf3987816e754a229eddb848b have no window?",
+  "answer_type": "integer",
+  "key": 3,
+  "meta": {
+   "apartment_id": "7702668cf3987816e754a229eddb848b"
+  }
+ },
+ {
+  "family": "F4_doors_to_largest_room",
+  "site_id": 706,
+  "question": "You enter apartment 29be0c3ab12b4793dc34e9d316c5f81d through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+  "answer_type": "integer",
+  "key": 2,
+  "meta": {
+   "apartment_id": "29be0c3ab12b4793dc34e9d316c5f81d"
+  }
+ },
+ {
+  "family": "F4_doors_to_largest_room",
+  "site_id": 94,
+  "question": "You enter apartment b5463e34e36f50898c19031fc444b52a through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+  "answer_type": "integer",
+  "key": 4,
+  "meta": {
+   "apartment_id": "b5463e34e36f50898c19031fc444b52a"
+  }
+ },
+ {
+  "family": "F4_doors_to_largest_room",
+  "site_id": 11869,
+  "question": "You enter apartment 1beeb0ff92e52a19d6230d70c1d615e8 through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+  "answer_type": "integer",
+  "key": 3,
+  "meta": {
+   "apartment_id": "1beeb0ff92e52a19d6230d70c1d615e8"
+  }
+ },
+ {
+  "family": "F4_doors_to_largest_room",
+  "site_id": 260,
+  "question": "You enter apartment 4929bbec48f6b2f0304504811cae7989 through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+  "answer_type": "integer",
+  "key": 1,
+  "meta": {
+   "apartment_id": "4929bbec48f6b2f0304504811cae7989"
+  }
+ },
+ {
+  "family": "F5_compliance_list",
+  "site_id": 264,
+  "question": "List the area_id of every habitable room in apartment 2e22163631834fc483fe3af348e998aa that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+  "answer_type": "id_list",
+  "key": [
+   304145
+  ],
+  "meta": {
+   "apartment_id": "2e22163631834fc483fe3af348e998aa"
+  }
+ },
+ {
+  "family": "F5_compliance_list",
+  "site_id": 1149,
+  "question": "List the area_id of every habitable room in apartment 9f2e00a90159fa02f424d9c6aa2681a5 that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+  "answer_type": "id_list",
+  "key": [
+   1617592
+  ],
+  "meta": {
+   "apartment_id": "9f2e00a90159fa02f424d9c6aa2681a5"
+  }
+ },
+ {
+  "family": "F5_compliance_list",
+  "site_id": 242,
+  "question": "List the area_id of every habitable room in apartment 16c590d68a6a2ecb69c62e3d52cd7ae6 that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+  "answer_type": "id_list",
+  "key": [
+   635456
+  ],
+  "meta": {
+   "apartment_id": "16c590d68a6a2ecb69c62e3d52cd7ae6"
+  }
+ },
+ {
+  "family": "F6_floor_most_area",
+  "site_id": 2293,
+  "question": "In building 3381, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+  "answer_type": "integer",
+  "key": 15056,
+  "meta": {
+   "building_id": 3381,
+   "n_floors": 4
+  }
+ },
+ {
+  "family": "F6_floor_most_area",
+  "site_id": 11907,
+  "question": "In building 18611, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+  "answer_type": "integer",
+  "key": 51310,
+  "meta": {
+   "building_id": 18611,
+   "n_floors": 11
+  }
+ },
+ {
+  "family": "F6_floor_most_area",
+  "site_id": 738,
+  "question": "In building 1597, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+  "answer_type": "integer",
+  "key": 6865,
+  "meta": {
+   "building_id": 1597,
+   "n_floors": 4
+  }
+ }
+]

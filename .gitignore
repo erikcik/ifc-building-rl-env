@@ -1,0 +1,26 @@
+# Downloaded datasets, models and run outputs stay local (/data, without a slash, also matches a symlink)
+/data
+*.zip
+*.ifc
+*.pkl
+
+# Python
+.venv
+__pycache__/
+*.egg-info/
+.pytest_cache/
+
+# Web build output and dependencies
+node_modules/
+.next/
+web/out/
+*.tsbuildinfo
+.vercel
+
+# Task explorer data, rebuilt by scripts/dashboard/explorer.py from data/runs
+/web/public/explorer/
+/web/public/training/
+
+# Secrets and OS files
+.env*
+.DS_Store
