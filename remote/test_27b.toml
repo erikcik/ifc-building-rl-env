@@ -1,0 +1,28 @@
+# Phase 5: Qwen3.8-27B on the 143 held-out test tasks, before and after training, on the RunPod pod.
+# Same harness, prompt, tools, turn limit and grader as every screen; vLLM serves the model on the pod (the adapter as
+# "qwen3.8-27b-lora" after training); the sandbox is proot (no Docker inside a pod). Sampling: the card's thinking mode.
+model = "Qwen/Qwen3.8-27B"
+
+[client]
+base_url = "http://127.0.0.1:8000/v1"
+api_key_var = "VLLM_API_KEY"
+
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+
+[env.taskset]
+id = "ifc-buildings"
+split = "test"
+use_image = false
+
+[env.agent]
+max_turns = 20
+
+[env.agent.harness]
+id = "bash"
+
+[env.agent.runtime]
+type = "custom"
+import_path = "ifc_buildings.runtime.ProotBackend"
