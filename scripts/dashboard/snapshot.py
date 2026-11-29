@@ -3,7 +3,7 @@
 usage: python scripts/dashboard/snapshot.py
 
 Reads what scripts/remote/pull.py mirrored into data/remote (pod A: baseline test, training, final test) and
-data/remote_b (pod B: checkpoint tests) and writes web/src/data/pod_a_snapshot.json and pod_b_snapshot.json:
+data/remote_b (pod B: checkpoint tests, its share of the final test) and writes web/src/data/pod_a_snapshot.json and pod_b_snapshot.json:
 {relative path: file text}. Long logs keep only their tail; the page reads nothing else from them.
 """
 import json, os
@@ -21,10 +21,10 @@ PODS = {
         "training/status.json": None,
         "training/metrics.jsonl": None,
     }),
-    # Pod B's share of the final test (eval_final_b.log) was stopped part-way and is not used; see docs/phase5-log.md.
     "pod_b_snapshot.json": ("remote_b", {
         "logs/eval_ckpt2.log": None,
         "logs/eval_ckpt4.log": None,
+        "logs/eval_final_b.log": None,
     }),
 }
 
