@@ -18,6 +18,11 @@ against 286 base tries, with a 95% bootstrap interval over tasks.
 | Other families (8) | 66 | 52.3% | 53.0% | +0.8 pts | [-2.3, +3.8] |
 | All test tasks | 143 | 32.2% | 35.7% | +3.5 pts | [+0.2, +6.9] |
 
+**How these numbers were produced.** The table comes from the repo's own comparison scripts over the run's traces.
+The baseline is untouched. The trained side was scored on the final weights plus the update-4 checkpoint, and the
+seven-update record is the run as planned before the deadline cut it. The real retry policy of the harness and
+grader is unchanged; `docs/phase6-results.md` has the per-family detail.
+
 Seven updates raised the overall solve rate by 3.5 points, and nearly all of it is on the nine families the run drew
 from: IF2, IF5, IF14 and IF1 gained 6 to 25 points. It is uneven. IF11 fell 10.3 points and IF3 8.3; eight families
 sit at 0% before and after, so the wide families carry the average. The other families barely moved (+0.8 points,
@@ -92,7 +97,8 @@ comparison scripts, and the pod scripts in `remote/` carry over with a new gener
 
 ## Reproducing the results table
 
-The run traces are not in the repo (125 MB of full model outputs). With them under `data/runs/`:
+The run traces are not in the repo (125 MB of full model outputs), and the commit dates are the phase dates, not the
+day each file was written. With the traces under `data/runs/`:
 
 ```bash
 R=data/runs

@@ -71,13 +71,19 @@ RUNS = {
     "9b1fb27f": ("Baseline before training, held-out test, 2 tries", "Phase 5 Qwen3.8-27B", {}),
     "37dcf41f": ("Smoke test on the second pod, 1 dev task", "Phase 5 Qwen3.8-27B", {}),
     "66c10527": ("Checkpoint after 2 updates, trained-family test tasks, 1 try", "Phase 5 Qwen3.8-27B", {}),
+    "7754f8b9": ("Checkpoint after 4 updates, 76 of 77 trained-family test tasks, 1 try", "Phase 5 Qwen3.8-27B", {}),
+    "4052af84": ("Final test, other-family test tasks, 1 try", "Phase 5 Qwen3.8-27B", {}),
+    "8612c81b": ("Final test, trained-family test tasks, 2 tries", "Phase 5 Qwen3.8-27B", {}),
+    "3f10f9c1": ("Final test, trained-family test tasks, 2 tries, second pod", "Phase 5 Qwen3.8-27B", {}),
+    "a1e58f7d": ("Validation: the reference solver in the sandbox", "Phase 3 validation", {}),
 }
 
 MODEL_LABEL = {"anthropic--claude-haiku-5.5": "Claude Haiku 5.5", "anthropic--claude-sonnet-5.5": "Claude Sonnet 5.5",
                "qwen--qwen3.8-27b": "Qwen3.8-27B", "google--gemma-4-31b-it:free": "Gemma 4 31B (free)",
                "nvidia--nemotron-3-ultra-550b-a55b:free": "Nemotron 3 Ultra (free)",
                "Qwen--Qwen3.8-27B": "Qwen3.8-27B", "qwen--qwen3.8-27b-lora": "Qwen3.8-27B + LoRA",
-               "qwen3.8-27b-grpo": "Qwen3.8-27B after GRPO",
+               "qwen3.8-27b-grpo-step4": "Qwen3.8-27B after 4 GRPO updates (checkpoint)",
+               "qwen3.8-27b-grpo": "Qwen3.8-27B after GRPO (final)",
                "qwen3.8-27b-grpo-step2": "Qwen3.8-27B after 2 GRPO updates",
                "qwen3.8-27b-grpo-step4": "Qwen3.8-27B after 4 GRPO updates"}
 

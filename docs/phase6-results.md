@@ -7,7 +7,8 @@ and `phase5_examples.json` (behaviour and the tasks that moved most).
 ## What was measured
 
 143 held-out test tasks, 286 base tries and 289 trained tries. The baseline ran 2 tries per task; the trained model
-ran 1 try on the 66 other-family tasks and 2 on most trained-family tasks. Solve rate is averaged per task and the
+ran 1 try on the 66 other-family tasks, 2 on most trained-family tasks, and 76 tries on the update-4 checkpoint while
+training continued on the other pod. Solve rate is averaged per task and the
 difference is paired, so the counts do not favour either side.
 
 | Test tasks | Tasks | Base | Trained | Change | 95% interval |
@@ -33,8 +34,8 @@ Turns per episode barely changed (19.4 to 19.1): training bought answers, not sp
 - **IF8 fell to 0%** from 11.1% on 9 tasks: its two solved tasks stopped being solved.
 - **The other families barely moved** (+0.8, interval through zero). They sit at 52% before training, and 7 updates on
   9 other families is not enough to shift tasks the model already half-solves.
-- **Eight families are at 0% before and after** (IF4, IF10, IF13, IF15, IF16, IF17, IF18). They carry no signal either
-  way and hold the average down; a task-selection pass over them is the next thing to do.
+- **Six families are at 0% before and after** (IF10, IF13, IF15, IF16, IF17, IF18), and IF4 is at 100% on 6 tasks.
+  They carry no signal either way and hold the average down; a task-selection pass over them is the next thing to do.
 
 ## How far to trust it
 

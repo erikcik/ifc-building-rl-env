@@ -58,7 +58,8 @@ export function Phase5Results() {
           Per-try solve rate, averaged per task ({c.tries?.baseline ?? 0} base tries, {c.tries?.final ?? 0} trained tries). The
           difference is paired by task; the interval is a bootstrap over tasks. &ldquo;No clear change&rdquo; means the interval
           includes 0. Trained tries: the final test on both pods (66 other-family tasks x 1, 22 trained-family tasks x 2 on
-          pod A, the other 55 x 2 on pod B). One task (IF8-wbdg_office-12) has no trained try.
+          pod A, 55 x 2 on pod B) plus 76 tries the second pod ran on the update-4 checkpoint while training continued.
+          One task (IF8-wbdg_office-12) has no trained try.
         </p>
       </div>
       <div className="overflow-x-auto">
