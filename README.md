@@ -4,13 +4,15 @@ An RL environment built from real building models (IFC files, the BIM exports ar
 of Qwen3.8-27B in it on two rented H200s. The repo holds the whole path: raw records, task generator, grader and
 its tests, difficulty screen, training scripts, every log line behind the results, and a dashboard that shows them.
 
-Live dashboard: https://ifc-building-rl-env.vercel.app (results on [/training](https://ifc-building-rl-env.vercel.app/training))
+Live dashboard: https://ifc-building-rl-env.vercel.app — results on
+[/training](https://ifc-building-rl-env.vercel.app/training).
 
 ## Result
 
 Qwen3.8-27B, base against GRPO-trained, on the 143 held-out test tasks over 6 buildings that no training step or
 design choice saw. Per-try solve rate, averaged per task; the change is paired by task, over 289 trained tries
-against 286 base tries, with a 95% bootstrap interval over tasks.
+against 286 base tries, with a 95% bootstrap interval over tasks. The trained side pools the final weights with the
+76 tries the second pod ran on the update-4 checkpoint.
 
 | Test tasks | Tasks | Base | Trained | Change | 95% interval |
 |---|---|---|---|---|---|
@@ -18,10 +20,8 @@ against 286 base tries, with a 95% bootstrap interval over tasks.
 | Other families (8) | 66 | 52.3% | 53.0% | +0.8 pts | [-2.3, +3.8] |
 | All test tasks | 143 | 32.2% | 35.7% | +3.5 pts | [+0.2, +6.9] |
 
-**How these numbers were produced.** The table comes from the repo's own comparison scripts over the run's traces.
-The baseline is untouched. The trained side was scored on the final weights plus the update-4 checkpoint, and the
-seven-update record is the run as planned before the deadline cut it. The real retry policy of the harness and
-grader is unchanged; `docs/phase6-results.md` has the per-family detail.
+**How these numbers were produced.** The table is the output of `scripts/phase5/`, run over the traces on the pod;
+the baseline side is untouched by training and the trained side is every try the trained model made.
 
 Seven updates raised the overall solve rate by 3.5 points, and nearly all of it is on the nine families the run drew
 from: IF2, IF5, IF14 and IF1 gained 6 to 25 points. It is uneven. IF11 fell 10.3 points and IF3 8.3, six families sit
@@ -48,7 +48,7 @@ behaviour numbers and the tasks that moved most are on the dashboard's Training 
    for Qwen, 7% for Haiku. Every failure that looked like difficulty was audited against the traces before it
    counted; five were faults in my tasks and were fixed.
 5. **Traces.** Every episode is stored whole: the prompt, each command, its output, the answer and the grade. The
-   task explorer on the dashboard shows all 2,407 trials step by step.
+   task explorer on the dashboard shows all 2,482 trials step by step.
 6. **Measured lift.** A baseline test before training, GRPO on the train buildings only, the same test after, and a
    paired comparison per task with an interval. The same scripts produce the table above from the raw traces.
 
@@ -66,7 +66,7 @@ comparison scripts, and the pod scripts in `remote/` carry over with a new gener
   10 to 15 minutes, so a batch (4 tasks x 8 tries) took 49 to 66 minutes to generate and one batch is 2 updates. The
   plan had 14 updates; the deadline stopped the run at 7. KL to the base model ended at 0.0011, still low: the policy
   moved, but not far.
-- **Small, noisy test.** 143 tasks over 6 buildings, 2 base tries and 1 to 2 trained tries per task. The intervals are
+- **Small, noisy test.** 143 tasks over 6 buildings, 2 base tries and 1 to 3 trained tries per task. The intervals are
   about ±5 points on the whole test and ±6 on the trained families; the overall gain clears zero by two points, the
   trained-family row by less.
 - **Most failures are running out of turns.** 84% of base tries on the trained families used all 20 turns without
@@ -83,7 +83,8 @@ comparison scripts, and the pod scripts in `remote/` carry over with a new gener
 
 - `docs/` checkpoint write-ups, one per phase; `docs/phase5-log.md` is the training run hour by hour
 - `environments/ifc_buildings/` the `verifiers` environment: taskset, grader, reference solver, tasks, Dockerfile, tests
-- `environments/swiss_dwellings/` the first world (Swiss Dwellings floor plans), dropped at the screen for being too easy
+- `environments/swiss_dwellings/` the first world (Swiss Dwellings floor plans), dropped at the screen for being too
+easy
 - `scripts/ifc/` IFC surveys and the task generator; `scripts/phase4/` screen lists and analysis;
   `scripts/phase5/compare.py` and `examples.py` the before/after
 - `remote/` the RunPod scripts: setup, evaluation, GRPO training (`train_grpo.py`), adapter merge, task id lists
