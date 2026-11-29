@@ -107,7 +107,7 @@ On the 31 tasks both ran, Haiku solved 87% and Qwen 23%.
 - **For a lab: a small frontier band, with a known recipe to grow it.** The pool now spans the full range for a small
   frontier model (Haiku: never → always, 11 tasks in band). For a Sonnet-class model only the cross-storey trap
   works, and only 3 of the 20 buildings carry it (4351, fantasy_office_building_1, samuel_macalister). Growing the
-  frontier band means more buildings with that kind of structure (multi-storey Revit walls, the employer's own
+  frontier band means more buildings with that kind of structure (multi-storey Revit walls, the kind firms hold in
   exports), and deliverables that stack it with the other traps.
 - **The audit matters as much as the screen.** Two of the "hardest" signals in this round (building summaries at 35%,
   a city-house task at 0%) were my wording, not the models. Every failed field was checked against the files before

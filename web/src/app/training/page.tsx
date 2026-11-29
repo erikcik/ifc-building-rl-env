@@ -10,7 +10,7 @@ export default function TrainingPage() {
       <header>
         <h1 className="text-[22px] font-semibold tracking-tight">Training (Phase 5)</h1>
         <p className="mt-1 text-sm text-muted">
-          GRPO with a LoRA adapter on Qwen3.8-27B, on a RunPod H200, over the IFC train buildings. The test buildings were
+          GRPO with a LoRA adapter on Qwen3.8-27B, on two RunPod H200s, over the IFC train buildings. The test buildings were
           used only for the before/after below; no choice during training looked at them.
         </p>
       </header>
