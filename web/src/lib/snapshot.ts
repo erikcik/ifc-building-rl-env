@@ -117,12 +117,14 @@ export function pipelineSnapshot() {
     return { ...s, state, progress, status: null, log: null };
   });
   // Test solve rate on the 77 trained-family test tasks as training went on (descriptive; not used to pick a model).
-  // The end point pools the final weights' test on both pods.
-  const ck2 = progressOf.ckpt2, fin = progressOf.final_test, finb = progressOf.final_b;
+  // The end point pools every trained try in the results table: the update-4 checkpoint and both pods' final shares.
+  const ck2 = progressOf.ckpt2, ck4 = progressOf.ckpt4, fin = progressOf.final_test, finb = progressOf.final_b;
   const curve = [
     { label: "base", solved: BASE_TRAINED.solved, tries: BASE_TRAINED.tries },
     ...(ck2 ? [{ label: "after 2 updates", solved: ck2.solved, tries: ck2.done }] : []),
-    ...(fin && finb ? [{ label: "after 7 updates", solved: fin.solved + finb.solved, tries: fin.done + finb.done }] : []),
+    ...(ck4 && fin && finb
+      ? [{ label: "after 7 updates", solved: ck4.solved + fin.solved + finb.solved, tries: ck4.done + fin.done + finb.done }]
+      : []),
   ];
   return { stages, curve, chain: tail(A["logs/final_eval.log"], 3), plan: PLAN };
 }
