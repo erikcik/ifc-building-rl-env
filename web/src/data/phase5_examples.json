@@ -10,12 +10,12 @@
     "tokens": 10796.623376623376
    },
    "trained": {
-    "tries": 120,
-    "solved": 0.15,
-    "turns": 19.283333333333335,
-    "out_of_turns": 0.8416666666666667,
-    "answered": 0.15833333333333333,
-    "tokens": 9798.55
+    "tries": 223,
+    "solved": 0.21524663677130046,
+    "turns": 19.116591928251122,
+    "out_of_turns": 0.7668161434977578,
+    "answered": 0.23318385650224216,
+    "tokens": 9943.273542600897
    }
   },
   "other families": {
@@ -29,111 +29,15 @@
    },
    "trained": {
     "tries": 66,
-    "solved": 0.5151515151515151,
-    "turns": 14.257575757575758,
-    "out_of_turns": 0.48484848484848486,
-    "answered": 0.5151515151515151,
-    "tokens": 7498.515151515152
+    "solved": 0.5303030303030303,
+    "turns": 14.212121212121213,
+    "out_of_turns": 0.4393939393939394,
+    "answered": 0.5606060606060606,
+    "tokens": 7493.969696969697
    }
   }
  },
  "gains": [
-  {
-   "task": "IF2-west_riverside_hospital-4",
-   "family": "IF2_narrow_doors",
-   "question": "How many doors on the storey named 'Level 1' are narrower than 0.90 m?",
-   "key": 3,
-   "base": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 10254
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 15058
-    }
-   ],
-   "trained": [
-    {
-     "solved": true,
-     "turns": 10,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 6555
-    }
-   ],
-   "change": 1.0
-  },
-  {
-   "task": "IF2-west_riverside_hospital-3",
-   "family": "IF2_narrow_doors",
-   "question": "How many doors on the storey named 'Level 6' are narrower than 0.90 m?",
-   "key": 2,
-   "base": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 10421
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 10724
-    }
-   ],
-   "trained": [
-    {
-     "solved": true,
-     "turns": 20,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 8943
-    }
-   ],
-   "change": 1.0
-  },
-  {
-   "task": "IF2-wbdg_office-2",
-   "family": "IF2_narrow_doors",
-   "question": "How many doors on the storey named 'Level 1' are narrower than 0.90 m?",
-   "key": 3,
-   "base": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 12798
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 17473
-    }
-   ],
-   "trained": [
-    {
-     "solved": true,
-     "turns": 13,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 6098
-    }
-   ],
-   "change": 1.0
-  },
   {
    "task": "IF2-fantasy_office_building_3-3",
    "family": "IF2_narrow_doors",
@@ -162,9 +66,69 @@
      "stop": "agent_completed",
      "answered": true,
      "tokens": 7046
+    },
+    {
+     "solved": true,
+     "turns": 15,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 7474
+    },
+    {
+     "solved": true,
+     "turns": 17,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 7792
     }
    ],
    "change": 1.0
+  },
+  {
+   "task": "IF5-fantasy_office_building_3-11",
+   "family": "IF5_storey_area",
+   "question": "What is the total net floor area, in m^2, of all spaces on the storey named 'OK OG4'?",
+   "key": 244.55,
+   "base": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 7273
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 9751
+    }
+   ],
+   "trained": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 7865
+    },
+    {
+     "solved": true,
+     "turns": 20,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 6280
+    },
+    {
+     "solved": true,
+     "turns": 13,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 6864
+    }
+   ],
+   "change": 0.6666666666666666
   },
   {
    "task": "IF6-molio-15",
@@ -199,24 +163,116 @@
    "change": 0.5
   },
   {
-   "task": "IF5-molio-11",
+   "task": "IF5-fantasy_office_building_3-10",
    "family": "IF5_storey_area",
-   "question": "What is the total net floor area, in m^2, of all spaces on the storey named '6. sal'?",
-   "key": 99.54,
+   "question": "What is the total net floor area, in m^2, of all spaces on the storey named 'OK OG3'?",
+   "key": 355.97,
    "base": [
     {
      "solved": true,
-     "turns": 9,
+     "turns": 17,
      "stop": "agent_completed",
      "answered": true,
-     "tokens": 2784
+     "tokens": 7710
     },
     {
      "solved": false,
      "turns": 20,
      "stop": "max_turns",
      "answered": false,
-     "tokens": 8477
+     "tokens": 9202
+    }
+   ],
+   "trained": [
+    {
+     "solved": true,
+     "turns": 14,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 5711
+    },
+    {
+     "solved": true,
+     "turns": 11,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 5002
+    },
+    {
+     "solved": true,
+     "turns": 19,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 7482
+    }
+   ],
+   "change": 0.5
+  },
+  {
+   "task": "IF5-fantasy_office_building_2-7",
+   "family": "IF5_storey_area",
+   "question": "What is the total net floor area, in m^2, of all spaces on the storey named '3rd Floor'?",
+   "key": 111.72,
+   "base": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 7341
+    },
+    {
+     "solved": true,
+     "turns": 20,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 9969
+    }
+   ],
+   "trained": [
+    {
+     "solved": true,
+     "turns": 18,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 6343
+    },
+    {
+     "solved": true,
+     "turns": 14,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 5514
+    },
+    {
+     "solved": true,
+     "turns": 16,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 5751
+    }
+   ],
+   "change": 0.5
+  },
+  {
+   "task": "IF1-west_riverside_hospital-0",
+   "family": "IF1_doors_on_storey",
+   "question": "How many doors are on the storey named 'Level 4'?",
+   "key": 88,
+   "base": [
+    {
+     "solved": true,
+     "turns": 17,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 9682
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10605
     }
    ],
    "trained": [
@@ -225,7 +281,7 @@
      "turns": 19,
      "stop": "agent_completed",
      "answered": true,
-     "tokens": 9828
+     "tokens": 13374
     }
    ],
    "change": 0.5
@@ -233,24 +289,28 @@
  ],
  "losses": [
   {
-   "task": "IF1-fantasy_hotel_2-0",
-   "family": "IF1_doors_on_storey",
-   "question": "How many doors are on the storey named 'FIRST FLOOR'?",
-   "key": 22,
+   "task": "IF11-west_riverside_hospital-12",
+   "family": "IF11_narrow_door_list",
+   "question": "Which doors on the storey named 'Level 1' are narrower than 0.90 m? Answer with their GlobalIds separated by commas, or 'none'.",
+   "key": [
+    "0YwSvU9P50TPMJjkKz3eC5",
+    "0YwSvU9P50TPMJjkKz3eD6",
+    "0YwSvU9P50TPMJjkKz3eDW"
+   ],
    "base": [
     {
      "solved": true,
-     "turns": 10,
+     "turns": 20,
      "stop": "agent_completed",
      "answered": true,
-     "tokens": 4218
+     "tokens": 9941
     },
     {
-     "solved": true,
-     "turns": 19,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 9610
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10247
     }
    ],
    "trained": [
@@ -259,10 +319,173 @@
      "turns": 20,
      "stop": "max_turns",
      "answered": false,
-     "tokens": 10153
+     "tokens": 11393
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 8925
     }
    ],
-   "change": -1.0
+   "change": -0.5
+  },
+  {
+   "task": "IF3-fantasy_office_building_3-6",
+   "family": "IF3_space_area",
+   "question": "What is the net floor area, in m^2, of the space 'Individual office 2' with GlobalId 2RgN9iw5TFkQtC3SojS8zk?",
+   "key": 11.08,
+   "base": [
+    {
+     "solved": true,
+     "turns": 17,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 6285
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 6484
+    }
+   ],
+   "trained": [
+    {
+     "solved": false,
+     "turns": 4,
+     "stop": "wrong",
+     "answered": true,
+     "tokens": 3166
+    }
+   ],
+   "change": -0.5
+  },
+  {
+   "task": "IF3-wbdg_office-6",
+   "family": "IF3_space_area",
+   "question": "What is the net floor area, in m^2, of the space 'TEAM RM' with GlobalId 04Sq57eS5FffNezn2ilgrh?",
+   "key": 13.76,
+   "base": [
+    {
+     "solved": true,
+     "turns": 6,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 1647
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 6238
+    }
+   ],
+   "trained": [
+    {
+     "solved": false,
+     "turns": 10,
+     "stop": "wrong",
+     "answered": true,
+     "tokens": 3636
+    }
+   ],
+   "change": -0.5
+  },
+  {
+   "task": "IF8-molio-24",
+   "family": "IF8_external_wall_area",
+   "question": "What is the total net side area, in m^2, of the external walls on the storey named '3. Sal'?",
+   "key": 285.89,
+   "base": [
+    {
+     "solved": true,
+     "turns": 20,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 8863
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10032
+    }
+   ],
+   "trained": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 6125
+    },
+    {
+     "solved": false,
+     "turns": 15,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 8612
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10606
+    }
+   ],
+   "change": -0.5
+  },
+  {
+   "task": "IF8-wbdg_office-13",
+   "family": "IF8_external_wall_area",
+   "question": "What is the total net side area, in m^2, of the external walls on the storey named 'Level 1'?",
+   "key": 677.55,
+   "base": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10696
+    },
+    {
+     "solved": true,
+     "turns": 18,
+     "stop": "agent_completed",
+     "answered": true,
+     "tokens": 10963
+    }
+   ],
+   "trained": [
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 7273
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 9514
+    },
+    {
+     "solved": false,
+     "turns": 20,
+     "stop": "max_turns",
+     "answered": false,
+     "tokens": 10460
+    }
+   ],
+   "change": -0.5
   },
   {
    "task": "IF11-fantasy_office_building_3-12",
@@ -301,172 +524,28 @@
      "stop": "max_turns",
      "answered": false,
      "tokens": 9492
-    }
-   ],
-   "change": -1.0
-  },
-  {
-   "task": "IF3-molio-8",
-   "family": "IF3_space_area",
-   "question": "What is the net floor area, in m^2, of the space 'Toilet' with GlobalId 3HgsXrxe8B3d5GlH9ef1Bn?",
-   "key": 3.96,
-   "base": [
-    {
-     "solved": true,
-     "turns": 19,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 7759
     },
-    {
-     "solved": true,
-     "turns": 17,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 9324
-    }
-   ],
-   "trained": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 5326
-    }
-   ],
-   "change": -1.0
-  },
-  {
-   "task": "IF3-wbdg_office-5",
-   "family": "IF3_space_area",
-   "question": "What is the net floor area, in m^2, of the space 'TEAM RM' with GlobalId 06njXbG3HC4RydTXssDqYp?",
-   "key": 14.49,
-   "base": [
-    {
-     "solved": true,
-     "turns": 14,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 5548
-    },
-    {
-     "solved": true,
-     "turns": 13,
-     "stop": "agent_completed",
-     "answered": true,
-     "tokens": 7518
-    }
-   ],
-   "trained": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 7651
-    }
-   ],
-   "change": -1.0
-  },
-  {
-   "task": "IF11-fantasy_hotel_2-10",
-   "family": "IF11_narrow_door_list",
-   "question": "Which doors on the storey named '2ND FLOOR' are narrower than 0.90 m? Answer with their GlobalIds separated by commas, or 'none'.",
-   "key": [
-    "15uChHxonFlQBEfFBqwoOu",
-    "15uChHxonFlQBEfFBqwoPe",
-    "15uChHxonFlQBEfFBqwoQ9",
-    "15uChHxonFlQBEfFBqwoRv",
-    "2VDK9aCTP1FfMIO3jtDE58",
-    "2VDK9aCTP1FfMIO3jtDE5B"
-   ],
-   "base": [
     {
      "solved": true,
      "turns": 12,
      "stop": "agent_completed",
      "answered": true,
-     "tokens": 7800
+     "tokens": 9777
     },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 7393
-    }
-   ],
-   "trained": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 8345
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 18375
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 13040
-    }
-   ],
-   "change": -0.5
-  },
-  {
-   "task": "IF11-fantasy_office_building_3-13",
-   "family": "IF11_narrow_door_list",
-   "question": "Which doors on the storey named 'OK OG3' are narrower than 0.90 m? Answer with their GlobalIds separated by commas, or 'none'.",
-   "key": [
-    "2rKnuImKDBFhDP_XTXuXM5",
-    "2rKnuImKDBFhDP_XTXuXMm",
-    "2rKnuImKDBFhDP_XTXuXMn",
-    "2rKnuImKDBFhDP_XTXuXMo",
-    "2rKnuImKDBFhDP_XTXuXMp",
-    "2rKnuImKDBFhDP_XTXuXMq",
-    "2rKnuImKDBFhDP_XTXuXMr",
-    "2rKnuImKDBFhDP_XTXuXN3"
-   ],
-   "base": [
     {
      "solved": true,
-     "turns": 13,
-     "stop": "agent_completed",
+     "turns": 19,
+     "stop": "answered",
      "answered": true,
-     "tokens": 7622
-    },
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 10090
+     "tokens": 11496
     }
    ],
-   "trained": [
-    {
-     "solved": false,
-     "turns": 20,
-     "stop": "max_turns",
-     "answered": false,
-     "tokens": 9412
-    }
-   ],
-   "change": -0.5
+   "change": -0.33333333333333337
   }
  ],
  "counts": {
-  "tasks_up": 20,
-  "tasks_down": 20,
-  "tasks_same": 102
+  "tasks_up": 26,
+  "tasks_down": 16,
+  "tasks_same": 101
  }
 }

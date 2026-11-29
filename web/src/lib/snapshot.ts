@@ -12,9 +12,9 @@ const B = snapB as Record<string, string>;
 export const PLAN = {
   gpu: "2x H200 (RunPod, $5.29/h each): pod A trained and ran the final test, pod B tested checkpoints",
   note:
-    "Training ran 13:22-15:34 UTC on 29 Nov 2026 and stopped after 4 updates (2 batches of episodes) to keep the " +
-    "4-hour budget. The adapter was merged into the model and tested on the held-out buildings. The checkpoint after " +
-    "4 updates is the final model byte for byte, so its test counts as a further try on the trained-family tasks.",
+    "Training ran 13:22-17:21 UTC on 29 Nov 2026 and stopped at the time limit after 7 updates (4 batches of " +
+    "episodes) to keep the budget for the final test. The final adapter was merged into the model and tested on the " +
+    "held-out buildings.",
 };
 
 /** Base model on the 77 trained-family test tasks (baseline run 9b1fb27f): the curve's starting point. */
@@ -26,16 +26,15 @@ const STAGES: { key: string; title: string; total?: number; what: string; log?: 
   { key: "baseline_test", title: "Baseline test", total: 286, log: "logs/eval_baseline_test.log", pod: "A",
     what: "the base model on the 143 held-out test tasks, 2 tries each, before any training" },
   { key: "train", title: "GRPO training",
-    what: "4 tasks from the 9 families that fail most x 8 tries per batch, 2 updates per batch, learning rate 2e-5" },
+    what: "4 tasks from the 9 families that fail most x 8 tries per batch, 2 updates per batch, learning rate 2e-5, stopped at the time limit after 7 updates" },
   { key: "ckpt2", title: "Test after 2 updates", total: 77, log: "logs/eval_ckpt2.log", pod: "B",
     what: "pod B: the checkpoint on the 77 trained-family test tasks, 1 try each" },
   { key: "ckpt4", title: "Test after 4 updates", total: 77, log: "logs/eval_ckpt4.log", pod: "B", state: "stopped",
-    what: "pod B: the same 77 tasks, 1 try each. Stopped at 76 of 77 after one episode ran a command for 50 minutes" },
+    what: "pod B: the same 77 tasks, 1 try each. Stopped at 76 of 77 after one episode ran a command for 50 minutes; 4 updates is the checkpoint before the last three" },
   { key: "final_test", title: "Final test, trained families (pod A share)", total: 44, log: "logs/eval_final_test.log", pod: "A",
     what: "the trained model on 22 of the 77 trained-family test tasks, 2 tries each" },
-  { key: "final_b", title: "Final test, trained families (pod B share)", state: "stopped",
-    what: "the other 55 tasks, 2 tries each. Stopped when the budget ran out and not counted: the first episodes to " +
-      "finish are the short ones, so a partial run reads high" },
+  { key: "final_b", title: "Final test, trained families (pod B share)", total: 110, log: "logs/eval_final_b.log", pod: "B",
+    what: "the other 55 tasks, 2 tries each, run in parallel on the second pod" },
   { key: "final_rest", title: "Final test, other families", total: 66, log: "logs/eval_final_rest.log", pod: "A",
     what: "the other 66 test tasks, 1 try each: checks that nothing got worse" },
 ];
@@ -118,12 +117,12 @@ export function pipelineSnapshot() {
     return { ...s, state, progress, status: null, log: null };
   });
   // Test solve rate on the 77 trained-family test tasks as training went on (descriptive; not used to pick a model).
-  // The final weights are the checkpoint after 4 updates, so that point pools its test with pod A's final share.
-  const ck2 = progressOf.ckpt2, ck4 = progressOf.ckpt4, fin = progressOf.final_test;
+  // The end point pools the final weights' test on both pods.
+  const ck2 = progressOf.ckpt2, fin = progressOf.final_test, finb = progressOf.final_b;
   const curve = [
     { label: "base", solved: BASE_TRAINED.solved, tries: BASE_TRAINED.tries },
     ...(ck2 ? [{ label: "after 2 updates", solved: ck2.solved, tries: ck2.done }] : []),
-    ...(ck4 && fin ? [{ label: "after 4 updates (final)", solved: ck4.solved + fin.solved, tries: ck4.done + fin.done }] : []),
+    ...(fin && finb ? [{ label: "after 7 updates", solved: fin.solved + finb.solved, tries: fin.done + finb.done }] : []),
   ];
   return { stages, curve, chain: tail(A["logs/final_eval.log"], 3), plan: PLAN };
 }

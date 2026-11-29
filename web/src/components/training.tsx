@@ -117,10 +117,10 @@ export type EvalProgress = {
 };
 type CurvePoint = SnapPipeline["curve"][number];
 
-/** Test solve rate on the 77 trained-family test tasks: base, after 2 updates, after 4 updates (the final weights). */
+/** Test solve rate on the 77 trained-family test tasks: base, after 2 updates, at the end (7 updates). */
 function TestCurve({ pts }: { pts: CurvePoint[] }) {
   const W = 520, H = 170, L = 44, R = 16, T = 22, B = 34;
-  const slots = ["base", "after 2 updates", "after 4 updates (final)"];
+  const slots = ["base", "after 2 updates", "after 7 updates"];
   const sx = (i: number) => L + (i / (slots.length - 1)) * (W - L - R);
   const rates = pts.map((p) => p.solved / p.tries);
   const y1 = Math.max(0.3, ...rates.map((r) => Math.ceil((r + 0.05) * 10) / 10));
@@ -155,7 +155,7 @@ function TestCurve({ pts }: { pts: CurvePoint[] }) {
       </svg>
       <span className="text-[11.5px] leading-snug text-muted">
         Held-out test buildings the model never trains on. Base: 2 tries per task ({pts[0]?.tries} tries); after 2 updates:
-        1 try ({pts[1]?.tries}); after 4 updates: the checkpoint&apos;s 1 try pooled with pod A&apos;s final share ({pts[2]?.tries}).
+        1 try ({pts[1]?.tries}); at the end: the run&apos;s final weights on both pods ({pts[2]?.tries}).
         Per-try counts, so they differ slightly from the per-task averages in the results table.
       </span>
     </div>

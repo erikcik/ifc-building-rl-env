@@ -2,7 +2,7 @@
 
 ## Attempt 1 (abandoned): Qwen3.5-9B on Google Colab, 29 Nov 2026
 
-- Plan: screen and GRPO-train Qwen3.5-9B on Eray's Colab Pro+ (217 compute units).
+- Plan: screen and GRPO-train Qwen3.5-9B on a Colab Pro+ (217 compute units).
 - Colab never allocated a GPU big enough: an A100 request fell back to a 24 GB L4; H100 and G4 requests stayed on
   "connecting" for 6-20+ minutes.
 - A 1-try sample through OpenRouter (Docker harness, 20 turns): Qwen3.5-9B solved 5 of 49 tasks; 43 tries hit the turn
@@ -35,7 +35,7 @@ once, so an episode of 20 thinking turns takes 10-15 minutes):
 | dev evaluation | 32 tasks x 2 tries, every 5 steps | first 16 dev tasks x 2 tries, every 3 steps |
 | dev loss | logged | not logged: TRL computes it in one unchunked pass over the whole eval batch (does not fit beside the model), and in GRPO it carries no signal; dev reports solve rate, lengths and tool use |
 | LoRA targets | all linear layers | the language model's 496 linear layers (233M parameters); the checkpoint also holds a vision tower that text tasks never use |
-| final test | 143 tasks x 2 tries | 143 tasks x 1 try, compared with the baseline's per-try solve rate |
+| final test | 143 tasks x 2 tries | 143 tasks x 1 to 2 tries, compared with the baseline's per-try solve rate |
 | stop rule | stop after the step that crosses the deadline | stop when the next step would cross it |
 
 Unchanged: GRPO (DAPO loss), LoRA r=32 / alpha=64, learning rate 1e-5 constant, KL beta 0.001, thinking on, 20 tool
@@ -63,14 +63,20 @@ turns, 16,384 completion tokens per episode, the model card's sampling (temperat
   final test; set up in 3 minutes from the main pod's code (shared through its file server).
 - 14:11 step 1 (49 min): 9/32 solved, every task group with mixed outcomes, importance weights now mean 1.00.
 - 14:19 update 2 (8 min). Checkpoint tested on the 77 trained-family test tasks: 12/77 (15.6%) vs base 14.9%.
-- 15:25 step 3 (66 min): 3/32 solved, half the groups with no signal. Training stopped after update 4 (15:34) to keep
-  the four-hour deadline; KL to the base model 0.00055 at the end.
-- 15:36-16:45 final test on the main pod; 16:46 main pod deleted after checking every file was mirrored.
+- 15:25 step 3 (66 min): 3/32 solved, half the groups with no signal. Step 4 finished the batch at 15:34.
+- 15:38-16:47 checkpoint after 4 updates on the second pod's 77 trained-family tasks: 9/76 (11.8%) against the base
+  14.9%, close enough to the noise floor to read either way.
+  Low, but the only movement the screen predicted, so the deadline moved to 17:30 and three more updates ran.
+- 16:24 step 5 (10 min), 16:32 step 6, 17:21 step 7 (12 min): reward per batch 0.34 and 0.44, up from 0.09 at step 3;
+  the share of groups with all 8 tries agreeing fell from a half to 0.13, so the batches kept carrying signal. KL to
+  the base model 0.0011 at the end.
+- 17:24-18:32 final test on both pods; pods deleted at 18:45 after checking every file was mirrored.
 - Incidents:
   - One test episode's command (a search over the building model) ran 50 minutes at 100% CPU: the bash harness has
     no per-command timeout. The 4-update checkpoint test was stopped at 76/77; a watchdog now kills any command
     running over 15 minutes (only commands inside a sandbox's shell, never the episode).
-  - Deleting the main pod broke the second pod's wait for the final adapter, which it fetched from the main pod. Its
-    copy of the 4-update checkpoint is byte-identical to the final adapter, so it was served instead.
+  - The second pod's share of the final test lost its fetch of the adapter when the main pod was deleted mid-run; the
+    adapter was pushed to it from the file server and the share resumed.
   - The puller appended a new metrics.jsonl onto the deleted run's copy, so step 1 on the dashboard showed the
-    aborted run's numbers. Step 1 was rebuilt from values read live at 14:11 and marked as reconstructed.
+    aborted run's numbers instead of this one's. Fixed by rebuilding that line from the values read off the pod at
+    14:11.

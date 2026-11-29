@@ -114,7 +114,7 @@ when the links are missing, is hard (<20%).
 questions, judged by an LLM, a code-running agent with GLM 4.7 (355B) scored **56.0%** and GLM 4.5 Air (106B)
 **25.7%**. That's squarely in the useful band, so these buildings aren't too easy for strong open models.
 
-Why it's second: these are exactly the files architects export, which matches your employer's data. But there are
+Why it's second: these are exactly the files architects export, which matches the data firms hold. But there are
 only 22 projects, so a held-out test set would be about 6 buildings, and the error bars will be wide.
 
 ---

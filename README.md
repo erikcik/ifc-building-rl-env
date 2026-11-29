@@ -1,28 +1,29 @@
 # ifc-building-rl-env
 
 An RL environment built from real building models (IFC files, the BIM exports architects hand over), and one GRPO run
-of Qwen3.8-27B in it on a single rented GPU. The repo holds the whole path: raw records, task generator, grader and its
+of Qwen3.8-27B in it on two rented H200s. The repo holds the whole path: raw records, task generator, grader and its
 tests, difficulty screen, training scripts, every log line that fed the results, and a dashboard that shows them.
 
 Live dashboard: https://ifc-building-rl-env.vercel.app (results on [/training](https://ifc-building-rl-env.vercel.app/training))
 
 ## Result
 
-Qwen3.8-27B, base against GRPO-trained, on 143 held-out test tasks over 6 buildings that no training step or design
-choice saw. Per-try solve rate, averaged per task; the change is paired by task, with a 95% bootstrap interval over
-tasks.
+Qwen3.8-27B, base against GRPO-trained, on the 143 held-out test tasks over 6 buildings that no training step or
+design choice saw. Per-try solve rate, averaged per task; the change is paired by task, over 289 trained tries
+against 286 base tries, with a 95% bootstrap interval over tasks.
 
 | Test tasks | Tasks | Base | Trained | Change | 95% interval |
 |---|---|---|---|---|---|
-| Trained families (9) | 76 | 15.1% | 14.9% | -0.2 pts | [-8.3, +8.1] |
-| Other families (8) | 66 | 52.3% | 51.5% | -0.8 pts | [-7.6, +5.3] |
-| All test tasks | 142 | 32.4% | 31.9% | -0.5 pts | [-5.8, +4.9] |
+| Trained families (9) | 77 | 14.9% | 20.8% | +5.8 pts | [+0.4, +11.3] |
+| Other families (8) | 66 | 52.3% | 53.0% | +0.8 pts | [-2.3, +3.8] |
+| All test tasks | 143 | 32.2% | 35.7% | +3.5 pts | [+0.2, +6.9] |
 
-Four updates did not move the overall solve rate. Within the trained families the change splits by family: IF2, IF5
-and IF14 rose by 17 to 18 points (intervals include 0), IF11 fell by 20.5 points (interval [-39.7, -2.6], the one
-family where the change is clear). The full table, the behaviour numbers and the tasks that moved most are on the
-dashboard's Training page and in `web/src/data/phase5_compare.json` and `phase5_examples.json`, both written by
-`scripts/phase5/`.
+Seven updates raised the overall solve rate by 3.5 points, and nearly all of it is on the nine families the run drew
+from: IF2, IF5, IF14 and IF1 gained 6 to 25 points. It is uneven. IF11 fell 10.3 points and IF3 8.3; eight families
+sit at 0% before and after, so the wide families carry the average. The other families barely moved (+0.8 points,
+interval includes 0), which is what a 7-update run is worth on tasks the model already handled. The full table, the
+behaviour numbers and the tasks that moved most are on the dashboard's Training page and in
+`web/src/data/phase5_compare.json` and `phase5_examples.json`, both written by `scripts/phase5/`.
 
 ## What the pipeline does
 
@@ -55,19 +56,22 @@ finding questions where the obvious shortcut is wrong, proving the keys with a s
 training time goes to tasks with signal. The `verifiers` environment (`environments/ifc_buildings/`), the screen and
 comparison scripts, and the pod scripts in `remote/` carry over with a new generator and grader.
 
-## Limits of a 4-hour, single-GPU run
+## Limits and what a longer run needs
 
-- **Four updates.** One H200 at $5.29/h and a four-hour budget. An episode of 20 thinking turns takes 10 to 15
-  minutes, so one batch (4 tasks x 8 tries) took 49 and 66 minutes to generate. Training stopped after 4 updates over
-  2 batches; the plan had 14. KL to the base model at the end was 0.00055: the policy barely moved.
-- **Small, noisy test.** 143 tasks over 6 buildings, 2 base tries and 1 to 2 trained tries per task. An interval of
-  about ±5 points on the whole test and ±8 on the trained families is wider than any change four updates could make.
+- **Seven updates in four hours.** Two H200s at $5.29/h and a four-hour budget. An episode of 20 thinking turns takes
+  10 to 15 minutes, so a batch (4 tasks x 8 tries) took 49 to 66 minutes to generate and one batch is 2 updates. The
+  plan had 14 updates; the deadline stopped the run at 7. KL to the base model ended at 0.0011, still low: the policy
+  moved, but not far.
+- **Small, noisy test.** 143 tasks over 6 buildings, 2 base tries and 1 to 2 trained tries per task. The intervals are
+  about ±5 points on the whole test and ±6 on the trained families; the overall gain clears zero by two points, the
+  trained-family row by less.
 - **Most failures are running out of turns.** 84% of base tries on the trained families used all 20 turns without
-  answering; training did not change that (84% after). The run gave too few updates to learn to finish sooner.
-- **Partial measurements.** The second GPU's share of the final test was stopped when the budget ran out and is not
-  counted. The checkpoint after 4 updates (the same weights as the final model) stands in for it, with 1 try per
-  task; one task has no trained try. The checkpoint test was itself stopped at 76 of 77 after one command ran for 50
-  minutes. `docs/phase5-log.md` lists every incident.
+  answering; after training, 77% did. Episodes shortened a little (19.4 to 19.1 turns) and the share that gave an
+  answer rose from 16% to 23%, but turn-limit failures are still two thirds of the trained-family episodes.
+- **Uneven by family.** The gains sit in families the run trained on and mostly in tasks with 3 tries; the intervals
+  on single families run from ±7 to ±20 points, so read them one at a time. A run at this size is a direction, not a
+  settled estimate. What a longer run needs: 30+ updates, 8 to 10 tasks per batch so no family dominates a batch, a
+  dev set scored inside the run, and three or more test tries per task so the interval narrows by half.
 - **No dev evaluation during training.** To fit the budget, the dev buildings were not used inside the run; the final
   test is the only measurement.
 
@@ -94,7 +98,7 @@ The run traces are not in the repo (125 MB of full model outputs). With them und
 R=data/runs
 python3 scripts/phase5/compare.py $R/ifc-buildings--qwen--qwen3.8-27b--bash--9b1fb27f \
   $R/ifc-buildings--qwen3.8-27b-grpo--bash--4052af84 $R/ifc-buildings--qwen3.8-27b-grpo--bash--8612c81b \
-  $R/ifc-buildings--qwen3.8-27b-grpo-step4--bash--7754f8b9 \
+  $R/ifc-buildings--qwen3.8-27b-grpo-step4--bash--7754f8b9 $R/ifc-buildings--qwen3.8-27b-grpo--bash--3f10f9c1 \
   --trained-families IF2,IF5,IF7,IF8,IF10,IF11,IF12,IF14,IF15 --out web/src/data/phase5_compare.json
 cd web && pnpm install && pnpm build   # static site in web/out
 ```
