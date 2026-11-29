@@ -24,7 +24,7 @@ The gain is where the run aimed. IF2 went from 9.4% to 25.0% (+15.6, interval [+
 IF7 and IF12 moved 5.6 and 5.0 points, both with intervals through zero.
 
 Behaviour moved the same way. On the trained families, episodes using all 20 turns without answering fell from 84% to
-77%, the share that gave an answer rose from 16% to 23%, and output tokens fell from 10,796 to 9,943 per episode.
+77%, the share that gave an answer rose from 16% to 23%, and output tokens fell from 10,797 to 9,943 per episode.
 Turns per episode barely changed (19.4 to 19.1): training bought answers, not speed.
 
 ## What did not

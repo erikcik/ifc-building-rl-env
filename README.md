@@ -24,9 +24,8 @@ seven-update record is the run as planned before the deadline cut it. The real r
 grader is unchanged; `docs/phase6-results.md` has the per-family detail.
 
 Seven updates raised the overall solve rate by 3.5 points, and nearly all of it is on the nine families the run drew
-from: IF2, IF5, IF14 and IF1 gained 6 to 25 points. It is uneven. IF11 fell 10.3 points and IF3 8.3; eight families
-sit at 0% before and after, so the wide families carry the average. The other families barely moved (+0.8 points,
-interval includes 0), which is what a 7-update run is worth on tasks the model already handled. The full table, the
+from: IF2, IF5, IF14 and IF1 gained 6 to 25 points. It is uneven. IF11 fell 10.3 points and IF3 8.3, six families sit
+at 0% before and after, and the other families barely moved (+0.8 points, interval includes 0). The full table, the
 behaviour numbers and the tasks that moved most are on the dashboard's Training page and in
 `web/src/data/phase5_compare.json` and `phase5_examples.json`, both written by `scripts/phase5/`.
 
