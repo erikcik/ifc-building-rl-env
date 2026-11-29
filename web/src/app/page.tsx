@@ -14,7 +14,12 @@ export default function Home() {
         <h1 className="text-[22px] font-semibold tracking-tight">RL environment showcase: building data</h1>
         <p className="mt-1 text-sm text-muted">
           RL environments built from raw architecture data (Swiss Dwellings floor plans first, then real IFC BIM
-          models), validated end to end and screened for difficulty before RL-training Qwen3.8-27B in them.
+          models), validated end to end and screened for difficulty before RL-training Qwen3.8-27B in them. The
+          held-out result is on the{" "}
+          <a href="/training" className="font-medium text-primary underline-offset-2 hover:underline">
+            training page
+          </a>
+          .
         </p>
         <p className="mt-2 text-sm">
           <a href="/tasks" className="font-medium text-primary underline-offset-2 hover:underline">
