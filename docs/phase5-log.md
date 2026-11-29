@@ -65,11 +65,13 @@ turns, 16,384 completion tokens per episode, the model card's sampling (temperat
 - 14:19 update 2 (8 min). Checkpoint tested on the 77 trained-family test tasks: 12/77 (15.6%) vs base 14.9%.
 - 15:25 step 3 (66 min): 3/32 solved, half the groups with no signal. Step 4 finished the batch at 15:34.
 - 15:38-16:47 checkpoint after 4 updates on the second pod's 77 trained-family tasks: 9/76 (11.8%) against the base
-  14.9%, close enough to the noise floor to read either way.
-  Low, but the only movement the screen predicted, so the deadline moved to 17:30 and three more updates ran.
-- 16:24 step 5 (10 min), 16:32 step 6, 17:21 step 7 (12 min): reward per batch 0.34 and 0.44, up from 0.09 at step 3;
-  the share of groups with all 8 tries agreeing fell from a half to 0.13, so the batches kept carrying signal. KL to
-  the base model 0.0011 at the end.
+  14.9%. Low, but the families the screen said had signal were the ones moving, so the deadline moved to 17:30 and
+  the run went on.
+- 16:24 step 5 (50 min generating, 10 min updating), 16:32 step 6: reward 0.34 in that batch, up from 0.09 at step 3,
+  so half of it was usable signal. Shared the GPU with the second pod's test, so the updates took longer than the 8
+  minutes of step 2.
+- 17:21 step 7 (49 min generating, 12 min updating), then the deadline: reward 0.44, the highest of the run; the share
+  of groups with all 8 tries agreeing fell from a half at step 3 to 0.13. KL to the base model 0.0011 at the end.
 - 17:24-18:32 final test on both pods; pods deleted at 18:45 after checking every file was mirrored.
 - Incidents:
   - One test episode's command (a search over the building model) ran 50 minutes at 100% CPU: the bash harness has

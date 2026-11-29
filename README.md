@@ -1,8 +1,8 @@
 # ifc-building-rl-env
 
 An RL environment built from real building models (IFC files, the BIM exports architects hand over), and one GRPO run
-of Qwen3.8-27B in it on two rented H200s. The repo holds the whole path: raw records, task generator, grader and its
-tests, difficulty screen, training scripts, every log line that fed the results, and a dashboard that shows them.
+of Qwen3.8-27B in it on two rented H200s. The repo holds the whole path: raw records, task generator, grader and
+its tests, difficulty screen, training scripts, every log line behind the results, and a dashboard that shows them.
 
 Live dashboard: https://ifc-building-rl-env.vercel.app (results on [/training](https://ifc-building-rl-env.vercel.app/training))
 
