@@ -1,0 +1,1710 @@
+{
+ "stats": [
+  [
+   "1,466",
+   "building sites"
+  ],
+  [
+   "3,184",
+   "buildings"
+  ],
+  [
+   "45,242",
+   "apartments"
+  ],
+  [
+   "5,136",
+   "tasks with computed answers"
+  ]
+ ],
+ "split": {
+  "train": 3849,
+  "dev": 499,
+  "test": 788
+ },
+ "checks": [
+  [
+   "Grader unit tests",
+   "28 / 28",
+   "number, integer and id-list rules, the several-numbers guard"
+  ],
+  [
+   "Independent reference solver vs every answer key",
+   "5,136 / 5,136",
+   "a second implementation, written only from the conventions text"
+  ],
+  [
+   "Prime validation in Docker: reference answer scores 1.0",
+   "10 / 10",
+   "every dev task, inside a real sandbox"
+  ],
+  [
+   "Prime validation in Docker: empty attempt scores 0.0",
+   "10 / 10",
+   "no free reward"
+  ],
+  [
+   "Real model, end to end",
+   "3 / 3",
+   "free Nemotron 3 Ultra on OpenRouter, bash harness"
+  ]
+ ],
+ "families": [
+  {
+   "code": "F1",
+   "name": "Area total",
+   "template": "Total floor area of all {TYPE} areas in an apartment",
+   "level": "easy",
+   "pred_frontier": "80\u201395%",
+   "pred_qwen": "50\u201375%",
+   "train": 1094,
+   "dev": 147,
+   "test": 218,
+   "majority": 0.3
+  },
+  {
+   "code": "F2",
+   "name": "Count apartments",
+   "template": "In a building, how many apartments have at least one/two {TYPE}",
+   "level": "easy\u2013medium",
+   "pred_frontier": "60\u201380%",
+   "pred_qwen": "30\u201355%",
+   "train": 819,
+   "dev": 102,
+   "test": 162,
+   "majority": 8.8
+  },
+  {
+   "code": "F6",
+   "name": "Biggest floor",
+   "template": "Which floor of a building has the most residential area",
+   "level": "medium",
+   "pred_frontier": "60\u201380%",
+   "pred_qwen": "30\u201350%",
+   "train": 513,
+   "dev": 69,
+   "test": 97,
+   "majority": 0.1
+  },
+  {
+   "code": "F3",
+   "name": "Windowless rooms",
+   "template": "How many habitable rooms of an apartment have no window",
+   "level": "medium",
+   "pred_frontier": "35\u201360%",
+   "pred_qwen": "15\u201335%",
+   "train": 306,
+   "dev": 46,
+   "test": 69,
+   "majority": 34.9
+  },
+  {
+   "code": "F5",
+   "name": "Compliance check",
+   "template": "Habitable rooms under 10 m\u00b2 or with no window (list of ids)",
+   "level": "medium\u2013hard",
+   "pred_frontier": "25\u201350%",
+   "pred_qwen": "10\u201325%",
+   "train": 741,
+   "dev": 92,
+   "test": 167,
+   "majority": 34.9
+  },
+  {
+   "code": "F4",
+   "name": "Door path",
+   "template": "Doors from the entrance to the largest habitable room",
+   "level": "hard",
+   "pred_frontier": "15\u201340%",
+   "pred_qwen": "5\u201315%",
+   "train": 376,
+   "dev": 43,
+   "test": 75,
+   "majority": 34.8
+  }
+ ],
+ "samples": {
+  "F1": [
+   {
+    "id": "F1-s42",
+    "site": 42,
+    "q": "What is the total floor area, in m^2, of all BATHROOM areas in apartment f9b5465e2f07a9b6319167505d206dd9?",
+    "a": "7.49 m\u00b2",
+    "key": 7.49
+   },
+   {
+    "id": "F1-s44",
+    "site": 44,
+    "q": "What is the total floor area, in m^2, of all LIVING_ROOM areas in apartment 712aa041554ab1794269cc365c7eaee5?",
+    "a": "20.92 m\u00b2",
+    "key": 20.92
+   },
+   {
+    "id": "F1-s45",
+    "site": 45,
+    "q": "What is the total floor area, in m^2, of all KITCHEN areas in apartment 99b98bf7b3d8624d807eeef1e1e41b40?",
+    "a": "9.82 m\u00b2",
+    "key": 9.82
+   }
+  ],
+  "F2": [
+   {
+    "id": "F2-s42",
+    "site": 42,
+    "q": "In building 283, how many apartments have at least two BATHROOM areas?",
+    "a": "26",
+    "key": 26
+   },
+   {
+    "id": "F2-s44",
+    "site": 44,
+    "q": "In building 285, how many apartments have at least two BATHROOM areas?",
+    "a": "16",
+    "key": 16
+   },
+   {
+    "id": "F2-s45",
+    "site": 45,
+    "q": "In building 287, how many apartments have at least one ROOM area?",
+    "a": "4",
+    "key": 4
+   }
+  ],
+  "F3": [
+   {
+    "id": "F3-s42",
+    "site": 42,
+    "q": "How many habitable rooms in apartment 1e65f96c79c0b92ba9aa1299552948de have no window?",
+    "a": "1",
+    "key": 1
+   },
+   {
+    "id": "F3-s45",
+    "site": 45,
+    "q": "How many habitable rooms in apartment f1a6bb97626ce76bd3d634ac7d68b317 have no window?",
+    "a": "0",
+    "key": 0
+   },
+   {
+    "id": "F3-s176",
+    "site": 176,
+    "q": "How many habitable rooms in apartment 4bffda1c7a59e7a232612509984b138d have no window?",
+    "a": "2",
+    "key": 2
+   }
+  ],
+  "F5": [
+   {
+    "id": "F5-s42",
+    "site": 42,
+    "q": "List the area_id of every habitable room in apartment 1e65f96c79c0b92ba9aa1299552948de that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+    "a": "625892",
+    "key": [
+     625892
+    ]
+   },
+   {
+    "id": "F5-s44",
+    "site": 44,
+    "q": "List the area_id of every habitable room in apartment 6e6b419581c595b42d14cfb96668e15e that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+    "a": "909542",
+    "key": [
+     909542
+    ]
+   },
+   {
+    "id": "F5-s65",
+    "site": 65,
+    "q": "List the area_id of every habitable room in apartment afa8ad96defa43f9c495c4710911c5ac that is smaller than 10 m^2 or has no window. Answer with the ids in ascending order separated by commas, or 'none'.",
+    "a": "391906",
+    "key": [
+     391906
+    ]
+   }
+  ],
+  "F6": [
+   {
+    "id": "F6-s42",
+    "site": 42,
+    "q": "In building 283, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+    "a": "1114",
+    "key": 1114
+   },
+   {
+    "id": "F6-s45",
+    "site": 45,
+    "q": "In building 287, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+    "a": "49488",
+    "key": 49488
+   },
+   {
+    "id": "F6-s65",
+    "site": 65,
+    "q": "In building 3, which floor has the largest total area of residential areas (unit_usage RESIDENTIAL)? Answer with its floor_id.",
+    "a": "11",
+    "key": 11
+   }
+  ],
+  "F4": [
+   {
+    "id": "F4-s44",
+    "site": 44,
+    "q": "You enter apartment 6607a79a602ac4779919ed8e92c3d56b through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+    "a": "2",
+    "key": 2
+   },
+   {
+    "id": "F4-s45",
+    "site": 45,
+    "q": "You enter apartment f1a6bb97626ce76bd3d634ac7d68b317 through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+    "a": "3",
+    "key": 3
+   },
+   {
+    "id": "F4-s118",
+    "site": 118,
+    "q": "You enter apartment ddc07b0fe3e01faead9b6c03d23bd779 through one of its entrance doors. What is the minimum number of doors you pass through, counting the entrance door, to reach its largest habitable room?",
+    "a": "1",
+    "key": 1
+   }
+  ]
+ },
+ "episodes": [
+  {
+   "id": "F1-s731",
+   "family": "Area total",
+   "question": "What is the total floor area, in m^2, of all BATHROOM areas in apartment f1dc3d438c68bdf350fe54079f3a87fb?",
+   "key": 3.62,
+   "reward": 1.0,
+   "turns": 2,
+   "tokens": 2785,
+   "steps": [
+    {
+     "kind": "call",
+     "text": "cd /workspace && head -5 site.csv"
+    },
+    {
+     "kind": "out",
+     "text": "apartment_id,building_id,plan_id,floor_id,unit_id,area_id,unit_usage,entity_type,entity_subtype,geometry,elevation,height\n75c9f64f4eb3f444ecd3c30ef51ac8e6,1580,41455,48129,150064.0,1565077,RESIDENTIAL,area,ROOM,\"POLYGON ((-3.5304467038399139 6.1193178580974088, -3.5313771645918699 1.2857597507045426, -5.8033728526810222 1.2861971102581897, -5.8024423919290662 6.1197552176510559, -3.5304467038399139 6.1193178580974088))\",0.0,2.6\n75c9f64f4eb3f444ecd3c30ef51ac8e6,1580,41455,48129,150064.0,1565076,RESIDENTIAL,area,CORRIDOR,\"POLYGON ((-4.6007527729402078 -0.6626041297441141, -5.8037479526702640 -0.6623725529688560, -5.8033924876978844 1.1841971121480572, -2.6125264435694504 1.1835828698956963, -2.6128495208225537 -0.4947390504896809, -4.4387203882224853 -0.4943875700393576, -4.4386035257051475 0.1126899095333673, -4.6006035227035937 0.1127210945601469, -4.6007527729402078 -0.6626041297441141)\n\u2026 (cut)"
+    },
+    {
+     "kind": "call",
+     "text": "cd /workspace && python3 << 'EOF'\nimport pandas as pd\nfrom shapely import wkt\n\ndf = pd.read_csv('site.csv')\n\n# Filter for the specific apartment and BATHROOM areas\nmask = (df['apartment_id'] == 'f1dc3d438c68bdf350fe54079f3a87fb') & \\\n       (df['entity_type'] == 'area') & \\\n       (df['entity_subtype'] == 'BATHROOM') & \\\n       (df['unit_usage'] == 'RESIDENTIAL')\n\nbathrooms = df[mask]\nprint(f\"Number of BATHROOM areas: {len(bathrooms)}\")\n\nif len(bathrooms) > 0:\n    # Calculate area from geometry\n    total_area = 0\n    for _, row in bathrooms.iterrows():\n        geom = wkt.loads(row['geometry'])\n        area = geom.area\n        total_area += area\n        print(f\"  area_id={row['area_id']}, area={area:.2f} m\u00b2\")\n    \n    print(f\"Total BATHROOM area: {total_area:.2f} m\u00b2\")\nelse:\n    print(\"No BATHROOM areas found\")\nEOF"
+    },
+    {
+     "kind": "out",
+     "text": "Number of BATHROOM areas: 1\n  area_id=1565105.0, area=3.62 m\u00b2\nTotal BATHROOM area: 3.62 m\u00b2\n"
+    },
+    {
+     "kind": "say",
+     "text": "<answer>3.62</answer>"
+    }
+   ]
+  },
+  {
+   "id": "F1-s3927",
+   "family": "Area total",
+   "question": "What is the total floor area, in m^2, of all CORRIDOR areas in apartment 099bd9d862ff91111b68fff2f4c26df4?",
+   "key": 36.54,
+   "reward": 1.0,
+   "turns": 2,
+   "tokens": 1969,
+   "steps": [
+    {
+     "kind": "call",
+     "text": "cd /workspace && python3 -c \"\nimport pandas as pd\ndf = pd.read_csv('site.csv')\nprint('Columns:', df.columns.tolist())\nprint('Shape:', df.shape)\nprint()\nprint('Unique entity_types:', df['entity_type'].unique())\nprint('Unique entity_subtypes:', df['entity_subtype'].unique())\nprint()\n# Filter for the specific apartment\napt = df[df['apartment_id'] == '099bd9d862ff91111b68fff2f4c26df4']\nprint('Rows for apartment:', len(apt))\nprint('Entity types in apartment:', apt['entity_type'].unique())\nprint('Entity subtypes in apartment:', apt['entity_subtype'].unique())\n\""
+    },
+    {
+     "kind": "out",
+     "text": "Columns: ['apartment_id', 'building_id', 'plan_id', 'floor_id', 'unit_id', 'area_id', 'unit_usage', 'entity_type', 'entity_subtype', 'geometry', 'elevation', 'height']\nShape: (353, 12)\n\nUnique entity_types: ['area' 'feature' 'separator' 'opening']\nUnique entity_subtypes: ['STOREROOM' 'STAIRS' 'WALL' 'WINDOW' 'CORRIDOR' 'ENTRANCE_DOOR' 'DOOR'\n 'BEDROOM' 'SHAFT' 'VOID' 'KITCHEN' 'LIVING_ROOM' 'BATHROOM' 'BATHTUB'\n 'TOILET' 'SINK' 'ROOM']\n\nRows for apartment: 162\nEntity types in apartment: ['area' 'separator' 'opening' 'feature']\nEntity subtypes in apartment: ['CORRIDOR' 'WALL' 'ENTRANCE_DOOR' 'DOOR' 'SHAFT' 'VOID' 'BEDROOM'\n 'STAIRS' 'WINDOW' 'BATHROOM' 'KITCHEN' 'LIVING_ROOM' 'TOILET' 'BATHTUB'\n 'SINK']\n"
+    },
+    {
+     "kind": "call",
+     "text": "cd /workspace && python3 -c \"\nimport pandas as pd\nfrom shapely import wkt\n\ndf = pd.read_csv('site.csv')\n\n# Filter for CORRIDOR areas in the specific apartment\ncorridors = df[(df['apartment_id'] == '099bd9d862ff91111b68fff2f4c26df4') & \n               (df['entity_type'] == 'area') & \n               (df['entity_subtype'] == 'CORRIDOR')]\n\nprint(f'Number of CORRIDOR areas: {len(corridors)}')\nprint()\n\ntotal_area = 0\nfor _, row in corridors.iterrows():\n    geom = wkt.loads(row['geometry'])\n    area = geom.area\n    total_area += area\n    print(f'  area_id: {row[\\\"area_id\\\"]}, area: {area:.2f} m^2')\n\nprint(f'\\\\nTotal CORRIDOR area: {total_area:.2f} m^2')\n\""
+    },
+    {
+     "kind": "out",
+     "text": "Number of CORRIDOR areas: 4\n\n  area_id: 986447.0, area: 7.59 m^2\n  area_id: 986327.0, area: 7.90 m^2\n  area_id: 986326.0, area: 3.12 m^2\n  area_id: 986325.0, area: 17.94 m^2\n\nTotal CORRIDOR area: 36.54 m^2\n"
+    },
+    {
+     "kind": "say",
+     "text": "<answer>36.54</answer>"
+    }
+   ]
+  },
+  {
+   "id": "F2-s221",
+   "family": "Count apartments",
+   "question": "In building 410, how many apartments have at least two ROOM areas?",
+   "key": 6,
+   "reward": 1.0,
+   "turns": 3,
+   "tokens": 6193,
+   "steps": [
+    {
+     "kind": "call",
+     "text": "cd /workspace && head -5 site.csv"
+    },
+    {
+     "kind": "out",
+     "text": "apartment_id,building_id,plan_id,floor_id,unit_id,area_id,unit_usage,entity_type,entity_subtype,geometry,elevation,height\nbe766f55cc85163fa076bc2526b5aee2,410,1085,1635,42498.0,468926,RESIDENTIAL,area,BATHROOM,\"POLYGON ((-8.8433901301742992 3.6790264006817921, -8.8410101421521894 3.6833470748056669, -9.2622116999083204 3.9153605601118997, -8.8730885080889585 4.6519142401895408, -5.9615006939006854 3.0481033707717664, -6.9436706101200674 1.1889983843263465, -8.8617679673951315 2.2455577555424568, -8.5656984108211471 2.8059744205937420, -8.7322954743018730 2.8939880750534144, -9.1321784310647054 3.1142584819516337, -8.8359004833671584 3.6750696011300121, -8.8433901301742992 3.6790264006817921))\",8.7,2.6\nbe766f55cc85163fa076bc2526b5aee2,410,1085,1635,42498.0,909939,RESIDENTIAL,area,CORRIDOR,\"POLYGON ((-1.3725224913783602 1.9213344099104965, -1.1890913242834422 1.8160798854900051, -0.9499585\n\u2026 (cut)"
+    },
+    {
+     "kind": "call",
+     "text": "cd /workspace && python3 << 'EOF'\nimport pandas as pd\nfrom shapely import wkt\n\ndf = pd.read_csv('site.csv')\nprint(\"Total rows:\", len(df))\nprint(\"Buildings:\", df['building_id'].unique())\nprint(\"Entity subtypes:\", df['entity_subtype'].unique())\nprint()\n\n# Filter for building 410\nb410 = df[df['building_id'] == 410]\nprint(\"Building 410 rows:\", len(b410))\nprint(\"Apartments in building 410:\", b410['apartment_id'].unique())\nprint()\n\n# Look at area types in building 410\nareas = b410[b410['entity_type'] == 'area']\nprint(\"Area subtypes in building 410:\", areas['entity_subtype'].unique())\nprint()\n\n# Count ROOM areas per apartment\nroom_areas = areas[areas['entity_subtype'] == 'ROOM']\nprint(\"ROOM areas in building 410:\", len(room_areas))\nif len(room_areas) > 0:\n    room_counts = room_areas.groupby('apartment_id').size()\n    print(\"ROOM count per apartment:\")\n    print(room_counts)\n    print()\n    print(\"Apartments with >=2 ROOMs:\", (room_counts >= 2).sum())\nEOF"
+    },
+    {
+     "kind": "out",
+     "text": "Total rows: 447\nBuildings: [410]\nEntity subtypes: ['BATHROOM' 'CORRIDOR' 'LIVING_DINING' 'SHAFT' 'ROOM' 'KITCHEN' 'BALCONY'\n 'SINK' 'BATHTUB' 'TOILET' 'RAILING' 'WALL' 'DOOR' 'WINDOW'\n 'ENTRANCE_DOOR' 'LIVING_ROOM' 'STAIRS']\n\nBuilding 410 rows: 447\nApartments in building 410: ['be766f55cc85163fa076bc2526b5aee2' '16475fbf580b8abb4f6cbcdd094358bb'\n 'd407cf8a24e493906e92714fbb8cec44' 'd93c2a7f45ad71f9b8412ebca682d4e6'\n 'a234de9d2f71ce041e8464192c85070f' 'b9b9e0dc96db0fe6602c3be30acd3558'\n '87e42e7e0e494e976663a67e0396944f' nan]\n\nArea subtypes in building 410: ['BATHROOM' 'CORRIDOR' 'LIVING_DINING' 'SHAFT' 'ROOM' 'KITCHEN' 'BALCONY'\n 'LIVING_ROOM']\n\nROOM areas in building 410: 16\nROOM count per apartment:\napartment_id\n16475fbf580b8abb4f6cbcdd094358bb    2\n87e42e7e0e494e976663a67e0396944f    3\na234de9d2f71ce041e8464192c85070f    2\nb9b9e0dc96db0fe6602c3be30acd3558    3\nbe766f55cc85163fa076bc25\n\u2026 (cut)"
+    },
+    {
+     "kind": "call",
+     "text": "cd /workspace && python3 << 'EOF'\nimport pandas as pd\n\ndf = pd.read_csv('site.csv')\nb410 = df[df['building_id'] == 410]\nareas = b410[b410['entity_type'] == 'area']\n\n# Filter for residential areas only (unit_usage == RESIDENTIAL)\nres_areas = areas[areas['unit_usage'] == 'RESIDENTIAL']\n\n# Count ROOM areas per apartment\nroom_areas = res_areas[res_areas['entity_subtype'] == 'ROOM']\nroom_counts = room_areas.groupby('apartment_id').size()\nprint(\"ROOM count per apartment (residential only):\")\nprint(room_counts)\nprint()\nprint(\"Apartments with >=2 ROOMs:\", (room_counts >= 2).sum())\nprint()\n\n# List all apartments with their ROOM counts\nall_apts = res_areas['apartment_id'].unique()\nprint(\"All residential apartments:\", all_apts)\nfor apt in all_apts:\n    count = room_counts.get(apt, 0)\n    print(f\"  {apt}: {count} ROOM(s)\")\nEOF"
+    },
+    {
+     "kind": "out",
+     "text": "ROOM count per apartment (residential only):\napartment_id\n16475fbf580b8abb4f6cbcdd094358bb    2\n87e42e7e0e494e976663a67e0396944f    3\na234de9d2f71ce041e8464192c85070f    2\nb9b9e0dc96db0fe6602c3be30acd3558    3\nbe766f55cc85163fa076bc2526b5aee2    1\nd407cf8a24e493906e92714fbb8cec44    2\nd93c2a7f45ad71f9b8412ebca682d4e6    3\ndtype: int64\n\nApartments with >=2 ROOMs: 6\n\nAll residential apartments: ['be766f55cc85163fa076bc2526b5aee2' '16475fbf580b8abb4f6cbcdd094358bb'\n 'd407cf8a24e493906e92714fbb8cec44' 'd93c2a7f45ad71f9b8412ebca682d4e6'\n 'a234de9d2f71ce041e8464192c85070f' 'b9b9e0dc96db0fe6602c3be30acd3558'\n '87e42e7e0e494e976663a67e0396944f']\n  be766f55cc85163fa076bc2526b5aee2: 1 ROOM(s)\n  16475fbf580b8abb4f6cbcdd094358bb: 2 ROOM(s)\n  d407cf8a24e493906e92714fbb8cec44: 2 ROOM(s)\n  d93c2a7f45ad71f9b8412ebca682d4e6: 3 ROOM(s)\n  a234de9d2f71ce041e8464192c85070f: 2 ROOM(s)\n  b9b9e0dc96db0fe6602c3b\n\u2026 (cut)"
+    },
+    {
+     "kind": "say",
+     "text": "<answer>6</answer>"
+    }
+   ]
+  }
+ ],
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "phases": [
+  {
+   "n": 1,
+   "title": "Find the data",
+   "state": "done"
+  },
+  {
+   "n": 2,
+   "title": "Design the environment",
+   "state": "done"
+  },
+  {
+   "n": 3,
+   "title": "Build + validate",
+   "state": "done"
+  },
+  {
+   "n": 4,
+   "title": "Difficulty screen",
+   "state": "done"
+  },
+  {
+   "n": 5,
+   "title": "RL-train Qwen3.8-27B (RunPod)",
+   "state": "done"
+  },
+  {
+   "n": 6,
+   "title": "Results card",
+   "state": "done"
+  }
+ ],
+ "flow": [
+  {
+   "title": "Raw data",
+   "text": "Swiss Dwellings v3: polygons of rooms, walls, doors, windows (metres)"
+  },
+  {
+   "title": "World",
+   "text": "one site per task, staged at /workspace/site.csv"
+  },
+  {
+   "title": "Task + key",
+   "text": "a question; the answer computed by code"
+  },
+  {
+   "title": "Harness",
+   "text": "bash shell in a Docker sandbox (pandas + shapely)"
+  },
+  {
+   "title": "Grader",
+   "text": "code only: reads <answer>, 1 or 0"
+  }
+ ],
+ "ifc": {
+  "stats": [
+   [
+    "20",
+    "real buildings (IFC-Bench), split by building"
+   ],
+   [
+    "18",
+    "task families"
+   ],
+   [
+    "449",
+    "tasks: 168 train / 138 dev / 143 test"
+   ],
+   [
+    "3",
+    "schemas (IFC2X3, IFC4, IFC4X3); feet and mm models"
+   ]
+  ],
+  "families": [
+   {
+    "code": "IF1",
+    "question": "How many doors are on storey X?",
+    "answer": "integer",
+    "traps": "baseline",
+    "tasks": 51,
+    "split": "20/15/16"
+   },
+   {
+    "code": "IF2",
+    "question": "How many doors on storey X are narrower than 0.90 m?",
+    "answer": "integer",
+    "traps": "baseline",
+    "tasks": 49,
+    "split": "19/14/16"
+   },
+   {
+    "code": "IF3",
+    "question": "Net floor area of space X",
+    "answer": "m\u00b2",
+    "traps": "baseline",
+    "tasks": 42,
+    "split": "18/12/12"
+   },
+   {
+    "code": "IF4",
+    "question": "Which two spaces does door X connect?",
+    "answer": "2 GlobalIds",
+    "traps": "baseline",
+    "tasks": 27,
+    "split": "12/9/6"
+   },
+   {
+    "code": "IF5",
+    "question": "Total net floor area of the spaces on storey X",
+    "answer": "m\u00b2",
+    "traps": "baseline",
+    "tasks": 38,
+    "split": "17/12/9"
+   },
+   {
+    "code": "IF6",
+    "question": "How many windows bound space X?",
+    "answer": "integer",
+    "traps": "baseline",
+    "tasks": 23,
+    "split": "12/8/3"
+   },
+   {
+    "code": "IF7",
+    "question": "Total opening area of the doors on storey X",
+    "answer": "m\u00b2",
+    "traps": "curtain-wall doors, feet, mm",
+    "tasks": 25,
+    "split": "5/8/12"
+   },
+   {
+    "code": "IF8",
+    "question": "Net side area of the external walls on storey X",
+    "answer": "m\u00b2",
+    "traps": "IsExternal on the type, area source, feet",
+    "tasks": 25,
+    "split": "6/10/9"
+   },
+   {
+    "code": "IF9",
+    "question": "Space on storey X bounded by the most doors",
+    "answer": "1 GlobalId",
+    "traps": "duplicate boundary records",
+    "tasks": 1,
+    "split": "1/0/0"
+   },
+   {
+    "code": "IF10",
+    "question": "Spaces on storey X with window-to-floor ratio under 10%",
+    "answer": "GlobalId list",
+    "traps": "windowless rooms, units",
+    "tasks": 12,
+    "split": "6/3/3"
+   },
+   {
+    "code": "IF11",
+    "question": "Doors on storey X narrower than 0.90 m",
+    "answer": "GlobalId list",
+    "traps": "curtain-wall doors, units, long lists",
+    "tasks": 22,
+    "split": "5/4/13"
+   },
+   {
+    "code": "IF12",
+    "question": "Doors on storey X that are in external walls",
+    "answer": "integer",
+    "traps": "door's own flag vs its wall",
+    "tasks": 21,
+    "split": "7/4/10"
+   },
+   {
+    "code": "IF13",
+    "question": "Window-to-wall ratio of storey X",
+    "answer": "percent",
+    "traps": "walls spanning storeys, windows' own flags",
+    "tasks": 20,
+    "split": "5/8/7"
+   },
+   {
+    "code": "IF14",
+    "question": "Net floor area of a space that records none",
+    "answer": "m\u00b2",
+    "traps": "3D geometry",
+    "tasks": 16,
+    "split": "8/4/4"
+   },
+   {
+    "code": "IF15",
+    "question": "Floor area of a storey whose spaces record none",
+    "answer": "m\u00b2",
+    "traps": "3D geometry",
+    "tasks": 9,
+    "split": "6/2/1"
+   },
+   {
+    "code": "IF16",
+    "question": "Storey summary sheet (4\u20135 fields)",
+    "answer": "record",
+    "traps": "stacked traps",
+    "tasks": 41,
+    "split": "15/14/12"
+   },
+   {
+    "code": "IF17",
+    "question": "Whole-building summary sheet (5\u20136 fields)",
+    "answer": "record",
+    "traps": "every trap in the building",
+    "tasks": 15,
+    "split": "5/5/5"
+   },
+   {
+    "code": "IF18",
+    "question": "Facade sheet of storey X (6 fields)",
+    "answer": "record",
+    "traps": "walls spanning storeys, in several fields",
+    "tasks": 12,
+    "split": "1/6/5"
+   }
+  ],
+  "checks": [
+   [
+    "Independent reference solver vs every answer key",
+    "449 / 449",
+    "written by a separate agent from the conventions only; it never saw the generator"
+   ],
+   [
+    "Docker validation: reference answer scores 1, empty answer 0",
+    "449 / 449",
+    "every task in all three splits, run by vf-validate"
+   ],
+   [
+    "Grader unit tests",
+    "7 / 7",
+    "GlobalId sets, empty sets, multi-field records, units in answers"
+   ]
+  ]
+ },
+ "variance": [
+  {
+   "id": "haiku",
+   "label": "Claude Haiku 5.5",
+   "role": "frontier",
+   "tries_per_task": {
+    "4": 150
+   },
+   "overall": {
+    "tasks": 150,
+    "mean": 0.91,
+    "buckets": {
+     "never": 4,
+     "1-24%": 0,
+     "25-49%": 5,
+     "50-74%": 6,
+     "75-99%": 11,
+     "always": 124
+    },
+    "in_band": 11,
+    "grpo_variance": 0.03
+   },
+   "by_tier": {
+    "0 traps": {
+     "tasks": 44,
+     "mean": 1.0,
+     "buckets": {
+      "never": 0,
+      "1-24%": 0,
+      "25-49%": 0,
+      "50-74%": 0,
+      "75-99%": 0,
+      "always": 44
+     },
+     "in_band": 0,
+     "grpo_variance": 0.0
+    },
+    "1 trap": {
+     "tasks": 71,
+     "mean": 0.919,
+     "buckets": {
+      "never": 0,
+      "1-24%": 0,
+      "25-49%": 3,
+      "50-74%": 3,
+      "75-99%": 8,
+      "always": 57
+     },
+     "in_band": 6,
+     "grpo_variance": 0.0396
+    },
+    "2+ traps": {
+     "tasks": 35,
+     "mean": 0.7786,
+     "buckets": {
+      "never": 4,
+      "1-24%": 0,
+      "25-49%": 2,
+      "50-74%": 3,
+      "75-99%": 3,
+      "always": 23
+     },
+     "in_band": 5,
+     "grpo_variance": 0.0482
+    }
+   }
+  },
+  {
+   "id": "qwen",
+   "label": "Qwen3.8-27B before training (20 turns)",
+   "role": "trainee",
+   "tries_per_task": {
+    "4": 31
+   },
+   "overall": {
+    "tasks": 31,
+    "mean": 0.2339,
+    "buckets": {
+     "never": 16,
+     "1-24%": 0,
+     "25-49%": 7,
+     "50-74%": 4,
+     "75-99%": 2,
+     "always": 2
+    },
+    "in_band": 13,
+    "grpo_variance": 0.0867
+   },
+   "by_tier": {
+    "0 traps": {
+     "tasks": 10,
+     "mean": 0.35,
+     "buckets": {
+      "never": 4,
+      "1-24%": 0,
+      "25-49%": 2,
+      "50-74%": 1,
+      "75-99%": 2,
+      "always": 1
+     },
+     "in_band": 5,
+     "grpo_variance": 0.1
+    },
+    "1 trap": {
+     "tasks": 14,
+     "mean": 0.2143,
+     "buckets": {
+      "never": 7,
+      "1-24%": 0,
+      "25-49%": 4,
+      "50-74%": 2,
+      "75-99%": 0,
+      "always": 1
+     },
+     "in_band": 6,
+     "grpo_variance": 0.0893
+    },
+    "2+ traps": {
+     "tasks": 7,
+     "mean": 0.1071,
+     "buckets": {
+      "never": 5,
+      "1-24%": 0,
+      "25-49%": 1,
+      "50-74%": 1,
+      "75-99%": 0,
+      "always": 0
+     },
+     "in_band": 2,
+     "grpo_variance": 0.0625
+    }
+   }
+  },
+  {
+   "id": "sonnet",
+   "label": "Claude Sonnet 5.5 (hard subset only)",
+   "role": "frontier",
+   "tries_per_task": {
+    "2": 16,
+    "6": 4
+   },
+   "overall": {
+    "tasks": 20,
+    "mean": 0.9667,
+    "buckets": {
+     "never": 0,
+     "1-24%": 0,
+     "25-49%": 0,
+     "50-74%": 1,
+     "75-99%": 2,
+     "always": 17
+    },
+    "in_band": 1,
+    "grpo_variance": 0.025
+   },
+   "by_tier": {
+    "1 trap": {
+     "tasks": 9,
+     "mean": 1.0,
+     "buckets": {
+      "never": 0,
+      "1-24%": 0,
+      "25-49%": 0,
+      "50-74%": 0,
+      "75-99%": 0,
+      "always": 9
+     },
+     "in_band": 0,
+     "grpo_variance": 0.0
+    },
+    "2+ traps": {
+     "tasks": 11,
+     "mean": 0.9394,
+     "buckets": {
+      "never": 0,
+      "1-24%": 0,
+      "25-49%": 0,
+      "50-74%": 1,
+      "75-99%": 2,
+      "always": 8
+     },
+     "in_band": 1,
+     "grpo_variance": 0.0455
+    }
+   }
+  }
+ ],
+ "screen": {
+  "generated": "2026-11-29T05:35+00:00",
+  "rounds": [
+   {
+    "id": "ifc",
+    "title": "IFC building models (IF1\u2013IF6): 4 tries per task, up to 12 turns",
+    "notes": [
+     "Qwen3.8-27B never gave a wrong answer: 87 of its 88 misses ran out of turns. 53% of its commands crashed, mostly on misremembered IFC attribute names such as IfcRelSpaceBoundary.RelatedSpace (the real name is RelatingSpace). Haiku's commands crashed 12% of the time.",
+     "Haiku's 4 misses are real errors: twice it listed door ids when asked for a count, once it left out the 5 doors inside curtain walls, and once it didn't convert a model drawn in square feet (2,024.21 instead of 188.05 m\u00b2)."
+    ],
+    "families": [
+     {
+      "code": "IF1",
+      "name": "Doors on a storey"
+     },
+     {
+      "code": "IF2",
+      "name": "Narrow doors"
+     },
+     {
+      "code": "IF3",
+      "name": "Space net area"
+     },
+     {
+      "code": "IF4",
+      "name": "Door's two spaces"
+     },
+     {
+      "code": "IF5",
+      "name": "Storey net area"
+     },
+     {
+      "code": "IF6",
+      "name": "Windows of a space"
+     }
+    ],
+    "models": [
+     {
+      "id": "haiku",
+      "label": "Claude Haiku 5.5",
+      "tasks": 36,
+      "tries": 4,
+      "tokens_in": 763097,
+      "tokens_out": 190710,
+      "cost_usd": 0.1717,
+      "overall": {
+       "tasks": 36,
+       "tries": 4,
+       "pass_rate": 0.9722,
+       "in_band": 0,
+       "zero": 0,
+       "always": 32,
+       "hist": [
+        0,
+        0,
+        0,
+        4,
+        32
+       ]
+      },
+      "by_family": {
+       "IF1": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.9583,
+        "in_band": 0,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         0,
+         0,
+         1,
+         5
+        ]
+       },
+       "IF2": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.9167,
+        "in_band": 0,
+        "zero": 0,
+        "always": 4,
+        "hist": [
+         0,
+         0,
+         0,
+         2,
+         4
+        ]
+       },
+       "IF3": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 6,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         6
+        ]
+       },
+       "IF4": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 6,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         6
+        ]
+       },
+       "IF5": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.9583,
+        "in_band": 0,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         0,
+         0,
+         1,
+         5
+        ]
+       },
+       "IF6": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 6,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         6
+        ]
+       }
+      }
+     },
+     {
+      "id": "qwen",
+      "label": "Qwen3.8-27B (before training)",
+      "tasks": 36,
+      "tries": 4,
+      "tokens_in": 799608,
+      "tokens_out": 613379,
+      "cost_usd": 1.2502,
+      "overall": {
+       "tasks": 36,
+       "tries": 4,
+       "pass_rate": 0.3889,
+       "in_band": 17,
+       "zero": 10,
+       "always": 3,
+       "hist": [
+        10,
+        8,
+        9,
+        6,
+        3
+       ]
+      },
+      "by_family": {
+       "IF1": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.5417,
+        "in_band": 3,
+        "zero": 0,
+        "always": 0,
+        "hist": [
+         0,
+         2,
+         1,
+         3,
+         0
+        ]
+       },
+       "IF2": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.0833,
+        "in_band": 2,
+        "zero": 4,
+        "always": 0,
+        "hist": [
+         4,
+         2,
+         0,
+         0,
+         0
+        ]
+       },
+       "IF3": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.625,
+        "in_band": 4,
+        "zero": 0,
+        "always": 2,
+        "hist": [
+         0,
+         1,
+         3,
+         0,
+         2
+        ]
+       },
+       "IF4": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.5417,
+        "in_band": 4,
+        "zero": 0,
+        "always": 0,
+        "hist": [
+         0,
+         1,
+         3,
+         2,
+         0
+        ]
+       },
+       "IF5": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.0,
+        "in_band": 0,
+        "zero": 6,
+        "always": 0,
+        "hist": [
+         6,
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "IF6": {
+        "tasks": 6,
+        "tries": 4,
+        "pass_rate": 0.5417,
+        "in_band": 4,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         2,
+         2,
+         1,
+         1
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ifc30",
+    "title": "Turn-budget control: Qwen3.8-27B with up to 30 turns, 2 tries per task",
+    "notes": [
+     "Every 12-turn miss was a timeout, so this reruns the same 36 tasks with up to 30 turns. Qwen goes from 39% to 78%: about two thirds of its gap to Haiku is the turn budget. Half its solved tries needed more than 12 turns.",
+     "The rest is real: 49% of its commands still crash, 15 of 16 misses still run out of turns, and narrow-door counts (IF2) stay at 33%. What RL would teach here is mostly getting there within 12 turns."
+    ],
+    "families": [
+     {
+      "code": "IF1",
+      "name": "Doors on a storey"
+     },
+     {
+      "code": "IF2",
+      "name": "Narrow doors"
+     },
+     {
+      "code": "IF3",
+      "name": "Space net area"
+     },
+     {
+      "code": "IF4",
+      "name": "Door's two spaces"
+     },
+     {
+      "code": "IF5",
+      "name": "Storey net area"
+     },
+     {
+      "code": "IF6",
+      "name": "Windows of a space"
+     }
+    ],
+    "models": [
+     {
+      "id": "qwen30",
+      "label": "Qwen3.8-27B, 30 turns (before training)",
+      "tasks": 36,
+      "tries": 2,
+      "tokens_in": 579481,
+      "tokens_out": 568370,
+      "cost_usd": 1.1488,
+      "overall": {
+       "tasks": 36,
+       "tries": 2,
+       "pass_rate": 0.7778,
+       "in_band": 8,
+       "zero": 4,
+       "always": 24,
+       "hist": [
+        4,
+        8,
+        24
+       ]
+      },
+      "by_family": {
+       "IF1": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 0.9167,
+        "in_band": 1,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         1,
+         5
+        ]
+       },
+       "IF2": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 0.3333,
+        "in_band": 2,
+        "zero": 3,
+        "always": 1,
+        "hist": [
+         3,
+         2,
+         1
+        ]
+       },
+       "IF3": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 6,
+        "hist": [
+         0,
+         0,
+         6
+        ]
+       },
+       "IF4": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 0.8333,
+        "in_band": 2,
+        "zero": 0,
+        "always": 4,
+        "hist": [
+         0,
+         2,
+         4
+        ]
+       },
+       "IF5": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 0.6667,
+        "in_band": 2,
+        "zero": 1,
+        "always": 3,
+        "hist": [
+         1,
+         2,
+         3
+        ]
+       },
+       "IF6": {
+        "tasks": 6,
+        "tries": 2,
+        "pass_rate": 0.9167,
+        "in_band": 1,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         1,
+         5
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "v1",
+    "title": "Swiss Dwellings v1 (F1\u2013F6): 8 tries per task",
+    "notes": [
+     "Cause: the conventions hand the model the exact recipe (down to the shapely call), so every task is translating a spec into pandas. Harder recipes (v2: daylight rule, through-rooms, site ranking) did not change that.",
+     "Haiku's only misses: on door-path tasks it twice answered the largest room's area instead of the door count; on apartment counts it was off by two twice."
+    ],
+    "families": [
+     {
+      "code": "F1",
+      "name": "Area total",
+      "pred": {
+       "haiku": "80\u201395%",
+       "qwen": "50\u201375%"
+      }
+     },
+     {
+      "code": "F2",
+      "name": "Count apartments",
+      "pred": {
+       "haiku": "60\u201380%",
+       "qwen": "30\u201355%"
+      }
+     },
+     {
+      "code": "F6",
+      "name": "Biggest floor",
+      "pred": {
+       "haiku": "60\u201380%",
+       "qwen": "30\u201350%"
+      }
+     },
+     {
+      "code": "F3",
+      "name": "Windowless rooms",
+      "pred": {
+       "haiku": "35\u201360%",
+       "qwen": "15\u201335%"
+      }
+     },
+     {
+      "code": "F5",
+      "name": "Compliance check",
+      "pred": {
+       "haiku": "25\u201350%",
+       "qwen": "10\u201325%"
+      }
+     },
+     {
+      "code": "F4",
+      "name": "Door path",
+      "pred": {
+       "haiku": "15\u201340%",
+       "qwen": "5\u201315%"
+      }
+     }
+    ],
+    "models": [
+     {
+      "id": "haiku",
+      "label": "Claude Haiku 5.5",
+      "tasks": 19,
+      "tries": 8,
+      "tokens_in": 467278,
+      "tokens_out": 146106,
+      "cost_usd": 0.1198,
+      "overall": {
+       "tasks": 19,
+       "tries": 8,
+       "pass_rate": 0.9737,
+       "in_band": 0,
+       "zero": 0,
+       "always": 16,
+       "hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        16
+       ]
+      },
+      "by_family": {
+       "F1": {
+        "tasks": 1,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "F2": {
+        "tasks": 4,
+        "tries": 8,
+        "pass_rate": 0.9375,
+        "in_band": 0,
+        "zero": 0,
+        "always": 2,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         2,
+         2
+        ]
+       },
+       "F3": {
+        "tasks": 3,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 3,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         3
+        ]
+       },
+       "F4": {
+        "tasks": 2,
+        "tries": 8,
+        "pass_rate": 0.875,
+        "in_band": 0,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         1
+        ]
+       },
+       "F5": {
+        "tasks": 4,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 4,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         4
+        ]
+       },
+       "F6": {
+        "tasks": 5,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         5
+        ]
+       }
+      }
+     },
+     {
+      "id": "qwen",
+      "label": "Qwen3.8-27B (before training)",
+      "tasks": 7,
+      "tries": 8,
+      "tokens_in": 298975,
+      "tokens_out": 108917,
+      "cost_usd": 0.2314,
+      "overall": {
+       "tasks": 7,
+       "tries": 8,
+       "pass_rate": 1.0,
+       "in_band": 0,
+       "zero": 0,
+       "always": 7,
+       "hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7
+       ]
+      },
+      "by_family": {
+       "F1": {
+        "tasks": 1,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "F3": {
+        "tasks": 1,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "F4": {
+        "tasks": 1,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 1,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ]
+       },
+       "F5": {
+        "tasks": 2,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 2,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         2
+        ]
+       },
+       "F6": {
+        "tasks": 2,
+        "tries": 8,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 2,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         2
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "v2",
+    "title": "Swiss Dwellings v2 prototypes (F7\u2013F9): 4 tries per task",
+    "notes": [
+     "Harder recipes (a building-code daylight check, rooms you must walk through, a ranking of every apartment on the site) left both models at 100%. Their keys are right: the reference solver agrees on all 142 v2 dev tasks."
+    ],
+    "families": [
+     {
+      "code": "F7",
+      "name": "Daylight rule"
+     },
+     {
+      "code": "F8",
+      "name": "Through-rooms"
+     },
+     {
+      "code": "F9",
+      "name": "Site ranking"
+     }
+    ],
+    "models": [
+     {
+      "id": "haiku",
+      "label": "Claude Haiku 5.5",
+      "tasks": 30,
+      "tries": 4,
+      "tokens_in": 551787,
+      "tokens_out": 175662,
+      "cost_usd": 0.143,
+      "overall": {
+       "tasks": 30,
+       "tries": 4,
+       "pass_rate": 1.0,
+       "in_band": 0,
+       "zero": 0,
+       "always": 30,
+       "hist": [
+        0,
+        0,
+        0,
+        0,
+        30
+       ]
+      },
+      "by_family": {
+       "F7": {
+        "tasks": 10,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 10,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         10
+        ]
+       },
+       "F8": {
+        "tasks": 10,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 10,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         10
+        ]
+       },
+       "F9": {
+        "tasks": 10,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 10,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         10
+        ]
+       }
+      }
+     },
+     {
+      "id": "qwen",
+      "label": "Qwen3.8-27B (before training)",
+      "tasks": 18,
+      "tries": 4,
+      "tokens_in": 405886,
+      "tokens_out": 230978,
+      "cost_usd": 0.4771,
+      "overall": {
+       "tasks": 18,
+       "tries": 4,
+       "pass_rate": 1.0,
+       "in_band": 0,
+       "zero": 0,
+       "always": 18,
+       "hist": [
+        0,
+        0,
+        0,
+        0,
+        18
+       ]
+      },
+      "by_family": {
+       "F7": {
+        "tasks": 4,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 4,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         4
+        ]
+       },
+       "F8": {
+        "tasks": 9,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 9,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         9
+        ]
+       },
+       "F9": {
+        "tasks": 5,
+        "tries": 4,
+        "pass_rate": 1.0,
+        "in_band": 0,
+        "zero": 0,
+        "always": 5,
+        "hist": [
+         0,
+         0,
+         0,
+         0,
+         5
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "World 1, Swiss Dwellings: far too easy. Claude Haiku 5.5 solved 97\u2013100% and Qwen3.8-27B 100%, with no task in the useful band, because the conventions hand over the exact recipe.",
+   "World 2, real IFC building models: with 12 turns Qwen3.8-27B solves 39% and 23 of 36 tasks are solved some times but not always, so there is something to train. Claude Haiku 5.5 still solves 97%, so the tasks are not yet hard enough for a lab.",
+   "Phase 4 was billed $5.04 of the $20 budget (OpenRouter balance $15.58). Costs shown per run are list-price estimates; the real bill came out about 40% higher."
+  ]
+ }
+}
